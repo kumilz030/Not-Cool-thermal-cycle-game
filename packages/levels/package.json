@@ -1,0 +1,12 @@
+{
+  "name": "@thermo/levels",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@thermo/physics": "0.1.0"
+  }
+}

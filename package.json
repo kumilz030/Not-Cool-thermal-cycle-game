@@ -1,0 +1,26 @@
+{
+  "name": "thermo-cycle-game",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @thermo/web",
+    "build": "npm run build -w @thermo/web",
+    "preview": "npm run preview -w @thermo/web",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run check -w @thermo/web",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.3",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

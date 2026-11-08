@@ -1,0 +1,95 @@
+{
+  "id": "2-2",
+  "chapter": 2,
+  "title": "Open the Entropy Ledger",
+  "briefing": "Run 1 mol of gas between a 600 K hot reservoir and a 300 K cold reservoir. Build a closed cycle that delivers at least 1500 J of work per cycle with an efficiency of at least 49%.",
+  "learningGoal": "For a reversible cycle q_h/T_h + q_c/T_c = 0, which leads to entropy: ΔS = ∫đq_rev/T. Heat crossing a temperature difference creates entropy and lowers the efficiency.",
+  "allowedProcesses": [
+    "isobaric",
+    "isochoric",
+    "isothermal",
+    "adiabatic"
+  ],
+  "fluids": [
+    "air",
+    "helium"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 600,
+    "V_m3": 0.01
+  },
+  "maxSteps": 4,
+  "paths": 1,
+  "reservoirs": {
+    "hot_K": 600,
+    "cold_K": 300
+  },
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dU",
+    "dS_sys",
+    "dS_surr",
+    "dS_univ"
+  ],
+  "targets": [
+    {
+      "type": "closedCycle"
+    },
+    {
+      "type": "workOutput",
+      "min_J": 1500
+    },
+    {
+      "type": "efficiency",
+      "min": 0.49
+    }
+  ],
+  "metrics": [
+    "efficiency",
+    "netWorkOut"
+  ],
+  "hints": [
+    "Heat taken from the hot reservoir must enter the gas at a temperature no higher than 600 K, and heat given to the cold reservoir must leave at no lower than 300 K.",
+    "The two adiabats change the volume by the same factor, so the cold isothermal step must undo the volume change of the hot one."
+  ],
+  "assumptions": [
+    "Ideal gas with constant heat capacity.",
+    "Reservoirs are so large that their temperatures never change.",
+    "The gas itself changes reversibly; entropy is created only when heat crosses a temperature difference."
+  ],
+  "debrief": [
+    "Look at the ΔS_sys column: the gas gains q_h/T on the hot isotherm and loses the same amount on the cold one, so over the whole cycle ΔS_sys = 0. Entropy is a state function.",
+    "With each isotherm at its reservoir temperature, every step has ΔS_univ = 0 and q_h/T_h + q_c/T_c = 0. That is why the efficiency reaches the Carnot limit 1 − T_c/T_h = 50%.",
+    "If an isotherm sits away from its reservoir temperature, heat crosses a temperature difference, ΔS_univ becomes positive, and the efficiency drops below 50%."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "2-2",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 600,
+      "V_m3": 0.01
+    },
+    "steps": [
+      {
+        "process": "isothermal",
+        "V_ratio": 2
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 300
+      },
+      {
+        "process": "isothermal",
+        "V_ratio": 0.5
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 600
+      }
+    ]
+  }
+}

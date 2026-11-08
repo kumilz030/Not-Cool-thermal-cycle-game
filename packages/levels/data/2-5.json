@@ -1,0 +1,105 @@
+{
+  "id": "2-5",
+  "chapter": 2,
+  "title": "Too Slow to Matter",
+  "briefing": "Same reservoirs as before (600 K and 300 K), but now heat flows at a finite rate: 10 W for every kelvin of temperature difference, on each side. Build a closed cycle with an efficiency of at least 30% that delivers at least 120 W.",
+  "learningGoal": "A reversible engine runs infinitely slowly and delivers no power. Moving the isotherms away from the reservoir temperatures trades efficiency for power.",
+  "allowedProcesses": [
+    "isothermal",
+    "adiabatic"
+  ],
+  "fluids": [
+    "air",
+    "helium"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 550,
+    "V_m3": 0.01,
+    "editable": {
+      "T_K": [
+        300,
+        600
+      ]
+    }
+  },
+  "maxSteps": 4,
+  "paths": 1,
+  "reservoirs": {
+    "hot_K": 600,
+    "cold_K": 300
+  },
+  "heatTransfer": {
+    "kappa_hot_W_per_K": 10,
+    "kappa_cold_W_per_K": 10
+  },
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dS_sys",
+    "dS_surr",
+    "dS_univ",
+    "time"
+  ],
+  "targets": [
+    {
+      "type": "closedCycle"
+    },
+    {
+      "type": "efficiency",
+      "min": 0.3
+    },
+    {
+      "type": "power",
+      "min_W": 120
+    }
+  ],
+  "metrics": [
+    "efficiency",
+    "power"
+  ],
+  "hints": [
+    "Power = work per cycle ÷ time per cycle.",
+    "The start temperature sets the temperature of the hot isotherm.",
+    "Heat flows faster when the gas is further from its reservoir temperature."
+  ],
+  "assumptions": [
+    "Heat flows at a rate κ·(T_reservoir − T_gas) with κ = 10 W/K on both sides.",
+    "Adiabatic steps take no time.",
+    "The gas itself changes reversibly (an endoreversible engine); entropy is created only where heat crosses the temperature gap.",
+    "This rate model is a teaching simplification and is pending physics review."
+  ],
+  "debrief": [
+    "With the isotherms exactly at 600 K and 300 K the cycle is reversible, but heat crosses a zero temperature difference, so every cycle takes forever and the power is zero.",
+    "Moving the hot isotherm below 600 K and the cold one above 300 K makes heat flow faster, but the efficiency 1 − T_cold,gas/T_hot,gas drops.",
+    "In this model the power peaks at an efficiency of 1 − √(T_c/T_h) ≈ 29.3%, about 128.7 W. The target asked for 30%, just above that peak, so you had to give up a little power to gain efficiency."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "2-5",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 530,
+      "V_m3": 0.01
+    },
+    "steps": [
+      {
+        "process": "isothermal",
+        "V_ratio": 2
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 368
+      },
+      {
+        "process": "isothermal",
+        "V_ratio": 0.5
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 530
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "1-1",
+  "chapter": 1,
+  "title": "First Work",
+  "briefing": "A cylinder holds 1 mol of air at 300 K and 100 kPa. Let the gas expand at constant pressure until it has done 800 J of work on the piston.",
+  "learningGoal": "At constant pressure the work done on the gas is w = −PΔV, the area under the path on the P-V diagram.",
+  "allowedProcesses": [
+    "isobaric"
+  ],
+  "fluids": [
+    "air"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 300,
+    "V_m3": 0.024943388
+  },
+  "maxSteps": 1,
+  "paths": 1,
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dU"
+  ],
+  "targets": [
+    {
+      "type": "workOutput",
+      "min_J": 792,
+      "max_J": 808
+    }
+  ],
+  "metrics": [
+    "netWorkOut"
+  ],
+  "hints": [
+    "The volume ratio is V_end / V_start.",
+    "w is the work done ON the gas. If the gas does 800 J of work, w = −800 J."
+  ],
+  "assumptions": [
+    "Ideal gas with constant heat capacity.",
+    "The expansion is reversible: the piston moves slowly enough that the gas pressure stays uniform."
+  ],
+  "debrief": [
+    "At constant pressure w = −PΔV. For the gas to do 800 J of work at 100 kPa, its volume must grow by 800 J ÷ 100 kPa = 8.0 L.",
+    "The gas also warmed up, because at constant pressure an ideal gas's temperature rises in proportion to its volume. The heat absorbed is q = n·Cp,m·ΔT = 3.5 × 800 J = 2800 J, more than the work done.",
+    "The difference stayed in the gas as internal energy: ΔU = q + w = 2800 J − 800 J = 2000 J."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "1-1",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 300,
+      "V_m3": 0.024943388
+    },
+    "steps": [
+      {
+        "process": "isobaric",
+        "V_ratio": 1.3207
+      }
+    ]
+  }
+}
