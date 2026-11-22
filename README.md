@@ -7,8 +7,17 @@ thermodynamics. Players design paths and cycles from ideal-gas processes, run th
 the energy and entropy ledgers. Finished designs export to a Python script that reproduces the numbers.
 
 **Status:** all twelve levels of chapters 1 and 2 are playable and export Python scripts.
-Level 2-7 keeps a personal best in the browser; the global leaderboard (M2) and the CoolProp
-levels of chapters 3–4 (M3) are not built yet.
+The CoolProp levels of chapters 3–4 (M3) are not built yet.
+
+**Leaderboard:** there is no shared leaderboard yet. Each player's progress, last design per
+level and personal bests (levels 2-5, 2-6 and 2-7) are kept only in their own browser, so they
+are not shared with others and do not carry over to another browser or device. An anonymous
+global leaderboard is planned for milestone M2.
+
+## How it was made
+
+The game was built with vibe coding (AI-assisted development), and its physics was checked by
+hand calculation. More content and improvements are on the way.
 
 ## Run it
 
