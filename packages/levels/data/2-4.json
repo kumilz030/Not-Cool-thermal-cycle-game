@@ -1,0 +1,106 @@
+{
+  "id": "2-4",
+  "chapter": 2,
+  "title": "The Impossible Order",
+  "briefing": "A customer orders an engine that runs between a 500 K hot reservoir and a 300 K cold reservoir with an efficiency of at least 60%. Try to build it, then tell the customer what you found.",
+  "learningGoal": "No engine between two reservoirs can beat the Carnot efficiency 1 − T_c/T_h. A design that claimed to would make the total entropy of the universe decrease.",
+  "allowedProcesses": [
+    "isobaric",
+    "isochoric",
+    "isothermal",
+    "adiabatic"
+  ],
+  "fluids": [
+    "air",
+    "helium"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 500,
+    "V_m3": 0.01,
+    "editable": {
+      "T_K": [
+        250,
+        800
+      ]
+    }
+  },
+  "maxSteps": 6,
+  "paths": 1,
+  "reservoirs": {
+    "hot_K": 500,
+    "cold_K": 300
+  },
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dU",
+    "dS_sys",
+    "dS_surr",
+    "dS_univ"
+  ],
+  "targets": [
+    {
+      "type": "closedCycle"
+    },
+    {
+      "type": "efficiency",
+      "min": 0.6
+    }
+  ],
+  "metrics": [
+    "efficiency"
+  ],
+  "hints": [
+    "Try running isotherms hotter than 500 K or colder than 300 K, and read what the ledger says.",
+    "What is the best efficiency any reversible engine can reach between these two temperatures?"
+  ],
+  "assumptions": [
+    "Ideal gas with constant heat capacity.",
+    "Reservoirs are so large that their temperatures never change."
+  ],
+  "quiz": {
+    "question": "Why can't this order be met?",
+    "choices": [
+      "The cycle needs more than six steps to reach 60%.",
+      "Air is the wrong working gas; helium would reach 60%.",
+      "An engine between 500 K and 300 K that beat 1 − 300/500 = 40% would make the total entropy of the universe decrease, which the second law forbids.",
+      "Real pistons leak heat; with perfect insulation 60% would be possible."
+    ],
+    "answer": 2,
+    "explanation": "The best possible engine between these reservoirs is reversible, with efficiency 1 − T_c/T_h = 40%. More steps, another gas or better insulation cannot change that. Running isotherms beyond the reservoir temperatures would need heat to flow from cold to hot by itself, which the ledger flags as ΔS_univ < 0."
+  },
+  "debrief": [
+    "The Carnot efficiency 1 − T_c/T_h = 40% is the ceiling for every engine between 500 K and 300 K.",
+    "A hotter-than-500 K isotherm would need heat to flow from the 500 K reservoir into hotter gas, and the ledger shows ΔS_univ < 0 for that step.",
+    "Telling a customer \"this cannot be built\", with the second law as the reason, is a real engineering skill."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "2-4",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 500,
+      "V_m3": 0.01
+    },
+    "steps": [
+      {
+        "process": "isothermal",
+        "V_ratio": 2
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 300
+      },
+      {
+        "process": "isothermal",
+        "V_ratio": 0.5
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 500
+      }
+    ]
+  }
+}

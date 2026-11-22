@@ -39,6 +39,7 @@ describe.skipIf(!hasPython())("exported Python reproduces the game's numbers", (
       const m = result.paths[0]!.metrics;
       if (m.efficiency !== null) expect(grab(out, /Efficiency -w\/q_h = ([\d.]+) %/g)[0]).toBeCloseTo(m.efficiency * 100, 2);
       if (m.clausiusSum_J_per_K !== null) expect(grab(out, /Clausius sum q\/T_reservoir = (-?[\d.]+)/g)[0]).toBeCloseTo(m.clausiusSum_J_per_K, 4);
+      if (m.performanceFactor !== null) expect(grab(out, /Performance factor q_hot\/w = ([\d.]+)/g)[0]).toBeCloseTo(m.performanceFactor, 3);
       if (m.power_W !== null) expect(grab(out, /power = ([\d.]+) W/g)[0]).toBeCloseTo(m.power_W, 2);
     });
   }

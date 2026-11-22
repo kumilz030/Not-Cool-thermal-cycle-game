@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { Design } from "@thermo/physics";
+  import type { Design, Metrics } from "@thermo/physics";
+  import type { Best } from "../game/storage";
   import type { Level } from "@thermo/levels";
   import { LevelSession } from "../game/session.svelte";
   import MissionBar from "./MissionBar.svelte";
@@ -13,6 +14,7 @@
     level,
     saved,
     completed,
+    best,
     onchange,
     onexit,
     onnext,
@@ -20,14 +22,15 @@
     level: Level;
     saved: Design | undefined;
     completed: boolean;
-    onchange: (design: Design, passed: boolean) => void;
+    best?: Best;
+    onchange: (design: Design, passed: boolean, metrics?: Metrics) => void;
     onexit: () => void;
     onnext?: () => void;
   } = $props();
 
   // The session is created once per level; App remounts this component when the level changes.
   // svelte-ignore state_referenced_locally
-  const session = new LevelSession(level, saved, (d, passed) => onchange(d, passed));
+  const session = new LevelSession(level, saved, (d, passed, m) => onchange(d, passed, m));
 
   $effect(() => () => session.dispose());
 </script>
@@ -38,7 +41,7 @@
   <div class="chart panel"><StateChart {level} {session} /></div>
   <div class="piston panel"><PistonView {level} {session} /></div>
   <div class="results">
-    <ResultPanel {level} {session} {onnext} />
+    <ResultPanel {level} {session} {onnext} {best} />
     <Ledger {level} {session} />
   </div>
 </div>

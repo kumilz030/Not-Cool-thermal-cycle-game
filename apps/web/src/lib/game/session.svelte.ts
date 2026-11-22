@@ -1,4 +1,4 @@
-import { simulate, validateDesign, type Design, type SimulationResult, type StepSpec } from "@thermo/physics";
+import { simulate, validateDesign, type Design, type Metrics, type SimulationResult, type StepSpec } from "@thermo/physics";
 import { checkDesignAgainstLevel, environmentOf, evaluate, type Evaluation, type Level } from "@thermo/levels";
 import { cleanDesign, editableDesign } from "./design";
 import { flatten, type PlaybackPoint } from "./playback";
@@ -7,6 +7,8 @@ export type Phase = "editing" | "running" | "done";
 
 /** Spec 4.1: each run plays a short piston animation before the results appear. */
 export const RUN_DURATION_MS = 3000;
+
+export type ChangeHandler = (design: Design, passed: boolean, metrics?: Metrics) => void;
 
 /** One attempt at a level. Results appear only after a run: the game never previews a design. */
 export class LevelSession {
@@ -20,13 +22,16 @@ export class LevelSession {
   stale = $state(false);
   progress = $state(0);
   runs = $state(0);
+  /** Quiz levels: the choice the player submitted, and whether it was right. */
+  quizChoice: number | null = $state(null);
+  quizCorrect = $state(false);
 
   private raf = 0;
 
   constructor(
     readonly level: Level,
     saved: Design | undefined,
-    private readonly onChange: (design: Design, passed: boolean) => void,
+    private readonly onChange: ChangeHandler,
   ) {
     this.design = editableDesign(level, saved);
   }
@@ -62,7 +67,6 @@ export class LevelSession {
     this.stale = false;
     this.phase = "running";
     this.progress = 0;
-    this.runs += 1;
     const t0 = performance.now();
     const tick = (now: number) => {
       this.progress = Math.min(1, (now - t0) / RUN_DURATION_MS);
@@ -74,9 +78,19 @@ export class LevelSession {
       const evaluation = evaluate(this.level, result);
       this.evaluation = evaluation;
       this.phase = "done";
-      this.onChange(design, evaluation.passed);
+      this.runs += 1;
+      this.onChange(design, evaluation.passed, evaluation.passed ? result.paths[0]?.metrics : undefined);
     };
     this.raf = requestAnimationFrame(tick);
+  }
+
+  /** Quiz levels pass once the player has tried at least one design and picks the right explanation. */
+  answerQuiz(choice: number): void {
+    const quiz = this.level.quiz;
+    if (!quiz || this.runs === 0) return;
+    this.quizChoice = choice;
+    this.quizCorrect = choice === quiz.answer;
+    if (this.quizCorrect) this.onChange(cleanDesign($state.snapshot(this.design) as Design), true);
   }
 
   /** Stop the animation loop; called when the level screen is unmounted. */

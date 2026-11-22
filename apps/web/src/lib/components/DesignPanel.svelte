@@ -1,10 +1,10 @@
 <script lang="ts">
   import { FLUIDS, LIMITS, R, validateDesign, type FluidId, type ProcessKind } from "@thermo/physics";
-  import type { Level } from "@thermo/levels";
+  import { isCycleLevel, routeName, type Level } from "@thermo/levels";
   import type { LevelSession } from "../game/session.svelte";
   import { RUN_DURATION_MS } from "../game/session.svelte";
   import { cleanDesign, defaultStep, stepParam, usesRatio, withParam } from "../game/design";
-  import { PROCESS_LABEL, fmtKPa, fmtL, pathName } from "../game/format";
+  import { PROCESS_LABEL, fmtK, fmtKPa, fmtL } from "../game/format";
 
   let { level, session }: { level: Level; session: LevelSession } = $props();
 
@@ -78,14 +78,21 @@
     </p>
     {#if level.reservoirs}
       <p class="small">
-        Reservoirs: <span class="hot num">{level.reservoirs.hot_K} K</span> and <span class="cold num">{level.reservoirs.cold_K} K</span>
+        {#if level.reservoirs.hot_K === level.reservoirs.cold_K}
+          Heat bath: <span class="num">{level.reservoirs.hot_K} K</span>
+        {:else}
+          Reservoirs: <span class="hot num">{level.reservoirs.hot_K} K</span> and <span class="cold num">{level.reservoirs.cold_K} K</span>
+        {/if}
       </p>
     {/if}
   </div>
 
   {#each paths as steps, p (p)}
     <fieldset disabled={running}>
-      <legend>{pathName(p, paths.length)}</legend>
+      <legend>{routeName(p, paths.length, isCycleLevel(level))}</legend>
+      {#if paths.length > 1}
+        <p class="from">Starts at state A ({fmtK(session.design.start.T_K)} K, {fmtL(session.design.start.V_m3)} L). Use “+ Add step” to continue this route.</p>
+      {/if}
       <p class="muted small">Volume ratios: up to {D.V_ratio} decimal places. Temperatures: up to {D.T_K}.</p>
       <ol>
         {#each steps as step, i (i)}
@@ -98,7 +105,7 @@
             <label class="param">
               <span>{usesRatio(step.process) ? "V_end / V_start" : "T_end (K)"}</span>
               <input class="num" type="number" inputmode="decimal" step="any"
-                min={usesRatio(step.process) ? LIMITS.V_ratio[0] : LIMITS.T_K[0]}
+                min={step.process === "freeExpansion" ? LIMITS.freeExpansionRatio[0] : usesRatio(step.process) ? LIMITS.V_ratio[0] : LIMITS.T_K[0]}
                 max={usesRatio(step.process) ? LIMITS.V_ratio[1] : LIMITS.T_K[1]}
                 value={value !== undefined && Number.isFinite(value) ? value : ""}
                 aria-invalid={!!err} aria-describedby={err ? `err-${p}-${i}` : undefined}
@@ -201,6 +208,11 @@
   }
   .param input {
     width: 100px;
+  }
+  .from {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 600;
   }
   .field-error {
     grid-column: 1 / -1;

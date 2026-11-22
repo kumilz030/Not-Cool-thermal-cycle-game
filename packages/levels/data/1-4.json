@@ -1,0 +1,64 @@
+{
+  "id": "1-4",
+  "chapter": 1,
+  "title": "Cooling Without Cooling",
+  "briefing": "1 mol of air at 300 K is in a perfectly insulated cylinder at 24.94 L. Let it expand reversibly until its volume has doubled. Set the end temperature that gets it there.",
+  "learningGoal": "In a reversible adiabatic process q = 0, so ΔU = w: the gas cools because it does work. For an ideal gas T·V^(γ−1) stays constant.",
+  "allowedProcesses": [
+    "adiabatic"
+  ],
+  "fluids": [
+    "air"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 300,
+    "V_m3": 0.024943388
+  },
+  "maxSteps": 1,
+  "paths": 1,
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dU"
+  ],
+  "targets": [
+    {
+      "type": "reachVolume",
+      "V_m3": 0.049886776,
+      "relTolerance": 0.005
+    }
+  ],
+  "metrics": [
+    "netWorkOut"
+  ],
+  "hints": [
+    "For air γ = 1.4.",
+    "Insulated means no heat can flow, so the only energy the gas can spend on work is its own internal energy."
+  ],
+  "assumptions": [
+    "Ideal gas with constant heat capacity.",
+    "The expansion is reversible and perfectly insulated."
+  ],
+  "debrief": [
+    "T·V^(γ−1) is constant, so T₂ = 300 K × (1/2)^0.4 ≈ 227.4 K.",
+    "No heat entered (q = 0), so the work the gas did came entirely from its internal energy: ΔU = w = n·Cv,m·ΔT ≈ −1509 J.",
+    "On the P-V diagram the adiabat falls more steeply than the isotherm through the same start point, because the gas cools as it expands."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "1-4",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 300,
+      "V_m3": 0.024943388
+    },
+    "steps": [
+      {
+        "process": "adiabatic",
+        "T_end_K": 227.4
+      }
+    ]
+  }
+}

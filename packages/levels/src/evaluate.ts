@@ -20,6 +20,18 @@ export function environmentOf(level: Level): Environment {
   return { reservoirs: level.reservoirs, heatTransfer: level.heatTransfer };
 }
 
+/**
+ * Name of one of the player's paths. Several paths are alternative routes that all start at
+ * state A, so they are numbered (Route 1, Route 2) rather than lettered, to avoid clashing with
+ * state names such as A and B.
+ */
+export function routeName(index: number, total: number, isCycle = false): string {
+  if (total > 1) return `Route ${index + 1}`;
+  return isCycle ? "Cycle" : "Path";
+}
+
+export const isCycleLevel = (level: Level) => level.targets.some((t) => t.type === "closedCycle");
+
 const fmt = (x: number, digits = 0) => x.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const pct = (x: number | null) => (x === null ? "—" : `${(x * 100).toFixed(1)}%`);
 
@@ -35,13 +47,39 @@ function evalTarget(t: Target, result: SimulationResult): TargetResult {
     case "reachState": {
       const misses = result.paths.map((p) => Math.max(Math.abs(p.end.T_K - t.T_K) / t.T_K, Math.abs(p.end.V_m3 - t.V_m3) / t.V_m3));
       const pass = misses.length > 0 && misses.every((m) => m <= t.relTolerance);
-      const actual = result.paths.map((p, i) => `Path ${String.fromCharCode(65 + i)}: ${fmt(p.end.T_K, 1)} K, ${fmt(p.end.V_m3 * 1000, 2)} L`).join("; ");
-      return { target: t, label: "Every path ends at state B", goal: `${fmt(t.T_K)} K, ${fmt(t.V_m3 * 1000, 2)} L (±${t.relTolerance * 100}%)`, actual, pass };
+      const actual = result.paths.map((p, i) => `${routeName(i, result.paths.length)}: ${fmt(p.end.T_K, 1)} K, ${fmt(p.end.V_m3 * 1000, 2)} L`).join("; ");
+      return { target: t, label: "Every route ends at state B", goal: `${fmt(t.T_K)} K, ${fmt(t.V_m3 * 1000, 2)} L (±${t.relTolerance * 100}%)`, actual, pass };
+    }
+    case "reachTemperature": {
+      const pass = result.paths.length > 0 && result.paths.every((p) => Math.abs(p.end.T_K - t.T_K) / t.T_K <= t.relTolerance);
+      const actual = result.paths.map((p, i) => `${routeName(i, result.paths.length)}: ${fmt(p.end.T_K, 1)} K`).join("; ");
+      return { target: t, label: "Every route ends at", goal: `${fmt(t.T_K)} K (±${t.relTolerance * 100}%)`, actual, pass };
+    }
+    case "reachVolume": {
+      const pass = result.paths.length > 0 && result.paths.every((p) => Math.abs(p.end.V_m3 - t.V_m3) / t.V_m3 <= t.relTolerance);
+      const actual = result.paths.map((p, i) => `${routeName(i, result.paths.length)}: ${fmt(p.end.V_m3 * 1000, 2)} L`).join("; ");
+      return { target: t, label: "The gas ends at volume", goal: `${fmt(t.V_m3 * 1000, 2)} L (±${t.relTolerance * 100}%)`, actual, pass };
+    }
+    case "entropyCreatedDiffers": {
+      const s = result.paths.map((p) => p.totals.dS_univ_J_per_K);
+      const spread = s.length > 1 ? Math.max(...s) - Math.min(...s) : 0;
+      return {
+        target: t, label: "The routes create different entropy", goal: `ΔS_univ differs by ≥ ${t.minDelta_J_per_K} J K⁻¹`,
+        actual: `difference = ${fmt(spread, 3)} J K⁻¹`, pass: s.length > 1 && spread >= t.minDelta_J_per_K,
+      };
+    }
+    case "heatDelivered": {
+      const q = main ? main.metrics.heatToHot_J : 0;
+      return { target: t, label: "Heat delivered to the hot side", goal: `≥ ${fmt(t.min_J)} J`, actual: `${fmt(q, 1)} J`, pass: q >= t.min_J };
+    }
+    case "performanceFactor": {
+      const f = main?.metrics.performanceFactor ?? null;
+      return { target: t, label: "Performance factor q_hot/w", goal: `≥ ${t.min}`, actual: f === null ? "—" : fmt(f, 2), pass: f !== null && f >= t.min };
     }
     case "pathsDiffer": {
       const qs = result.paths.map((p) => p.totals.q_J);
       const spread = qs.length > 1 ? Math.max(...qs) - Math.min(...qs) : 0;
-      return { target: t, label: "The paths really differ", goal: `heat differs by ≥ ${fmt(t.minDeltaQ_J)} J`, actual: `Δq = ${fmt(spread, 1)} J`, pass: qs.length > 1 && spread >= t.minDeltaQ_J };
+      return { target: t, label: "The routes really differ", goal: `heat differs by ≥ ${fmt(t.minDeltaQ_J)} J`, actual: `Δq = ${fmt(spread, 1)} J`, pass: qs.length > 1 && spread >= t.minDeltaQ_J };
     }
     case "closedCycle": {
       const pass = !!main && main.closed;
@@ -84,9 +122,9 @@ export function checkDesignAgainstLevel(level: Level, design: Design): string[] 
     errors.push("The start temperature is fixed in this level.");
   }
   const paths = design.paths ?? [design.steps ?? []];
-  if (paths.length !== level.paths) errors.push(`Build exactly ${level.paths} path${level.paths > 1 ? "s" : ""}.`);
+  if (paths.length !== level.paths) errors.push(level.paths > 1 ? `Build exactly ${level.paths} routes.` : "Build exactly one path.");
   paths.forEach((steps, p) => {
-    const name = level.paths > 1 ? `Path ${String.fromCharCode(65 + p)}` : "The cycle";
+    const name = routeName(p, level.paths, isCycleLevel(level));
     if (steps.length > level.maxSteps) errors.push(`${name} may have at most ${level.maxSteps} step${level.maxSteps > 1 ? "s" : ""}.`);
     for (const s of steps) {
       if (!level.allowedProcesses.includes(s.process)) errors.push(`${name}: "${s.process}" is not available in this level.`);

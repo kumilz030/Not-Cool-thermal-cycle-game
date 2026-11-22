@@ -1,7 +1,7 @@
 import { getPaths, type Design, type ProcessKind, type StepSpec } from "@thermo/physics";
 import type { Level } from "@thermo/levels";
 
-export const usesRatio = (p: ProcessKind) => p === "isobaric" || p === "isothermal";
+export const usesRatio = (p: ProcessKind) => p === "isobaric" || p === "isothermal" || p === "freeExpansion";
 
 export function defaultStep(process: ProcessKind, startT: number): StepSpec {
   return usesRatio(process) ? { process, V_ratio: 1.5 } : { process, T_end_K: Math.round(startT) };

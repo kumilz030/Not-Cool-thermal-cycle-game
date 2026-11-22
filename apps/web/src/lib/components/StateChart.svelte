@@ -54,6 +54,7 @@
       <li><span class="sw hot"></span>heat in (q &gt; 0)</li>
       <li><span class="sw cold"></span>heat out (q &lt; 0)</li>
       <li><span class="sw adia"></span>no heat (q = 0)</li>
+      {#if level.allowedProcesses.includes("freeExpansion")}<li><span class="sw irr"></span>irreversible</li>{/if}
     </ul>
     {#if session.stale}<span class="stale">Design changed — run again</span>{/if}
   </div>
@@ -110,6 +111,10 @@
   .sw.adia {
     border-color: var(--adiabatic);
     border-top-style: dashed;
+  }
+  .sw.irr {
+    border-color: var(--ink);
+    border-top-style: dotted;
   }
   .stale {
     margin-left: auto;

@@ -28,6 +28,8 @@ function xy(mode: ChartMode, s: { T_K: number; V_m3: number; P_Pa: number; S_J_p
 }
 
 function stepColor(step: StepResult | null, p: Palette): { color: string; dash: number[] } {
+  // An irreversible step has no equilibrium path: show only a dotted link between its end states.
+  if (step?.irreversible) return { color: p.ink, dash: [2, 5] };
   if (!step || step.q_J === 0) return { color: p.adiabatic, dash: [6, 4] };
   return step.q_J > 0 ? { color: p.hot, dash: [] } : { color: p.cold, dash: [] };
 }
@@ -121,11 +123,13 @@ export function drawChart(ctx: CanvasRenderingContext2D, w: number, h: number, i
   ctx.clip();
 
   // ---- reservoir temperatures for reference
+  const bath = !!inp.reservoirs && inp.reservoirs.hot_K === inp.reservoirs.cold_K;
   if (inp.reservoirs) {
     for (const [T, color, name] of [
       [inp.reservoirs.hot_K, p.hot, "hot reservoir"],
       [inp.reservoirs.cold_K, p.cold, "cold reservoir"],
     ] as const) {
+      if (bath && name === "cold reservoir") continue;
       ctx.strokeStyle = color;
       ctx.globalAlpha = 0.55;
       ctx.setLineDash([2, 4]);
@@ -149,7 +153,7 @@ export function drawChart(ctx: CanvasRenderingContext2D, w: number, h: number, i
       ctx.textBaseline = "bottom";
       if (mode === "TS") {
         ctx.textAlign = "right";
-        ctx.fillText(`${T} K ${name}`, w - PAD.r - 4, py(T) - 2);
+        ctx.fillText(bath ? `${T} K heat bath` : `${T} K ${name}`, w - PAD.r - 4, py(T) - 2);
       } else {
         // P-V isotherms crowd together at large V, so label them in a small legend instead.
         const row = name === "hot reservoir" ? 0 : 1;
@@ -165,7 +169,7 @@ export function drawChart(ctx: CanvasRenderingContext2D, w: number, h: number, i
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.textAlign = "left";
-        ctx.fillText(`${T} K isotherm (${name})`, lx + 28, ly);
+        ctx.fillText(bath ? `${T} K isotherm (heat bath)` : `${T} K isotherm (${name})`, lx + 28, ly);
       }
     }
   }
@@ -209,10 +213,19 @@ export function drawChart(ctx: CanvasRenderingContext2D, w: number, h: number, i
     ctx.beginPath();
     const [sx, sy] = xy(mode, points[i - 1]!.sample);
     ctx.moveTo(px(sx), py(sy));
+    let last = points[i - 1]!;
     while (i < shown && points[i]!.step === step && points[i]!.path === path) {
-      const [x, y] = xy(mode, points[i]!.sample);
-      ctx.lineTo(px(x), py(y));
+      last = points[i]!;
+      // An irreversible step passes through no equilibrium states: draw one straight chord only.
+      if (!step?.irreversible) {
+        const [x, y] = xy(mode, last.sample);
+        ctx.lineTo(px(x), py(y));
+      }
       i++;
+    }
+    if (step?.irreversible) {
+      const [x, y] = xy(mode, last.sample);
+      ctx.lineTo(px(x), py(y));
     }
     ctx.stroke();
   }
@@ -249,13 +262,20 @@ export function drawChart(ctx: CanvasRenderingContext2D, w: number, h: number, i
   if (inp.done && inp.pathCount > 1) {
     for (let k = 0; k < inp.pathCount; k++) {
       const pts = points.filter((q) => q.path === k);
-      const mid = pts[Math.floor(pts.length * 0.3)];
+      const mid = pts[Math.floor(pts.length * Math.min(0.9, 0.25 + 0.45 * k))];
       if (!mid) continue;
-      const [x, y] = xy(mode, mid.sample);
+      let [x, y] = xy(mode, mid.sample);
+      if (mid.step?.irreversible) {
+        // Label the straight chord that is drawn, not the samples behind it.
+        const own = pts.filter((q) => q.step === mid.step);
+        const [ax, ay] = xy(mode, own[0]!.sample);
+        const [bx, by] = xy(mode, own[own.length - 1]!.sample);
+        [x, y] = [(ax + bx) / 2, (ay + by) / 2];
+      }
       ctx.fillStyle = p.ink;
       ctx.font = "bold 12px system-ui, sans-serif";
       ctx.textAlign = "left";
-      ctx.fillText(`path ${String.fromCharCode(65 + k)}`, px(x) + 6, py(y) - 6);
+      ctx.fillText(`route ${k + 1}`, px(x) + 6, py(y) - 6);
     }
   }
   ctx.restore();

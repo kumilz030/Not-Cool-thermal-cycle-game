@@ -1,0 +1,93 @@
+{
+  "id": "2-6",
+  "chapter": 2,
+  "title": "Run It Backwards",
+  "briefing": "Keep a room at 300 K warm on a 270 K winter day. Build a closed cycle that uses work to take heat from the cold outside and deliver at least 2000 J per cycle to the room, with a performance factor of at least 9.5.",
+  "learningGoal": "A heat pump is an engine run backwards. Its performance factor, heat delivered ÷ work put in, can be far above 1, up to T_h/(T_h − T_c) for a reversible pump.",
+  "allowedProcesses": [
+    "isobaric",
+    "isochoric",
+    "isothermal",
+    "adiabatic"
+  ],
+  "fluids": [
+    "air",
+    "helium"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 270,
+    "V_m3": 0.02
+  },
+  "maxSteps": 4,
+  "paths": 1,
+  "reservoirs": {
+    "hot_K": 300,
+    "cold_K": 270
+  },
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dU",
+    "dS_sys",
+    "dS_surr",
+    "dS_univ"
+  ],
+  "targets": [
+    {
+      "type": "closedCycle"
+    },
+    {
+      "type": "heatDelivered",
+      "min_J": 2000
+    },
+    {
+      "type": "performanceFactor",
+      "min": 9.5
+    }
+  ],
+  "metrics": [
+    "performanceFactor"
+  ],
+  "hints": [
+    "The gas can only take heat from the outside while it is at or below 270 K, and can only give heat to the room while it is at or above 300 K.",
+    "Think of the Carnot cycle from level 2-1, run in the opposite direction."
+  ],
+  "assumptions": [
+    "Ideal gas with constant heat capacity.",
+    "The room and the outside are so large that their temperatures never change."
+  ],
+  "debrief": [
+    "Your cycle is a Carnot cycle run backwards: the gas absorbs heat at 270 K, is compressed to 300 K, releases heat into the room, and expands back down.",
+    "The reversible performance factor is T_h/(T_h − T_c) = 300/30 = 10: each joule of work moves 9 J from outside and delivers 10 J to the room.",
+    "The smaller the temperature gap, the better a heat pump works. Real heat pumps reach only part of this ideal value."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "2-6",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 270,
+      "V_m3": 0.02
+    },
+    "steps": [
+      {
+        "process": "isothermal",
+        "V_ratio": 2.3
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 300
+      },
+      {
+        "process": "isothermal",
+        "V_ratio": 0.4348
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 270
+      }
+    ]
+  }
+}

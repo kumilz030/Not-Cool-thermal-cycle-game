@@ -29,6 +29,9 @@
       </li>
     {/each}
   </ul>
+  {#if level.quiz}
+    <p class="quiz-note">This order may be impossible. Run some designs, then give your verdict below the diagram.</p>
+  {/if}
 </section>
 
 <style>
@@ -77,6 +80,11 @@
   .targets li.fail {
     background: var(--bad-bg);
     border-color: var(--bad);
+  }
+  .quiz-note {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--muted);
   }
   .mark {
     font-weight: 700;

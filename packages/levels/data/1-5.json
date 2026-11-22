@@ -2,7 +2,7 @@
   "id": "1-5",
   "chapter": 1,
   "title": "Same Start, Same End",
-  "briefing": "Take 1 mol of air from state A (300 K, 24.94 L) to state B (450 K, 49.89 L) in two different ways. Each path may have at most two steps.",
+  "briefing": "Take 1 mol of air from state A (300 K, 24.94 L) to state B (450 K, 49.89 L) along two different routes. Both routes start at state A, and each may have up to two steps.",
   "learningGoal": "ΔU depends only on the start and end states, while q and w depend on the path taken.",
   "allowedProcesses": [
     "isobaric",
@@ -41,6 +41,7 @@
     "deltaQ"
   ],
   "hints": [
+    "Route 1 and Route 2 are separate attempts from state A, not one long path. Use “+ Add step” to continue a route from where its previous step ended.",
     "State B has twice the volume of state A.",
     "Think about which processes change only T, only V, or both."
   ],
@@ -49,9 +50,9 @@
     "All steps are reversible."
   ],
   "debrief": [
-    "Both paths give the same ΔU = n·Cv,m·ΔT = 2.5 R × 150 K ≈ 3118 J, because the internal energy of an ideal gas depends only on temperature.",
+    "Both routes give the same ΔU = n·Cv,m·ΔT = 2.5 R × 150 K ≈ 3118 J, because the internal energy of an ideal gas depends only on temperature.",
     "Their q and w are different: heat and work are path functions, not state functions.",
-    "On the P-V diagram, the path with more area under it is the one in which the gas did more work."
+    "On the P-V diagram, the route with more area under it is the one in which the gas did more work."
   ],
   "referenceSolution": {
     "schemaVersion": 1,

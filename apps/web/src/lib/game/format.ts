@@ -20,6 +20,6 @@ export const PROCESS_LABEL: Record<string, string> = {
   isochoric: "Isochoric (constant V)",
   isothermal: "Isothermal (constant T)",
   adiabatic: "Reversible adiabatic (q = 0)",
+  freeExpansion: "Free expansion into vacuum (irreversible)",
 };
 
-export const pathName = (i: number, total: number) => (total > 1 ? `Path ${String.fromCharCode(65 + i)}` : "Cycle");

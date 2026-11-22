@@ -50,7 +50,10 @@ export function validateDesign(design: Design): DesignError[] {
     if (steps.length === 0) errors.push({ path: p, field: "steps", message: "Add at least one step." });
     if (steps.length > LIMITS.maxStepsPerPath) errors.push({ path: p, field: "steps", message: `At most ${LIMITS.maxStepsPerPath} steps.` });
     steps.forEach((s, i) => {
-      if (s.process === "isobaric" || s.process === "isothermal") {
+      if (s.process === "freeExpansion") {
+        const msg = checkNumber(s.V_ratio, LIMITS.freeExpansionRatio, D.V_ratio, "Free-expansion volume ratio");
+        if (msg) errors.push({ path: p, step: i, field: "V_ratio", message: msg });
+      } else if (s.process === "isobaric" || s.process === "isothermal") {
         const msg = checkNumber(s.V_ratio, LIMITS.V_ratio, D.V_ratio, "Volume ratio");
         if (msg) errors.push({ path: p, step: i, field: "V_ratio", message: msg });
       } else if (s.process === "isochoric" || s.process === "adiabatic") {

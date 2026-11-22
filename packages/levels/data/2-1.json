@@ -1,0 +1,91 @@
+{
+  "id": "2-1",
+  "chapter": 2,
+  "title": "The Best Engine",
+  "briefing": "Build a closed engine cycle between a 500 K hot reservoir and a 300 K cold reservoir that delivers at least 1000 J per cycle with an efficiency of at least 39.5%. Then try the other working gas.",
+  "learningGoal": "A reversible engine between two reservoirs has efficiency 1 − T_c/T_h, whatever the working substance. Over a closed cycle ΔU = 0, so the net work equals the net heat.",
+  "allowedProcesses": [
+    "isobaric",
+    "isochoric",
+    "isothermal",
+    "adiabatic"
+  ],
+  "fluids": [
+    "air",
+    "helium"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 500,
+    "V_m3": 0.01
+  },
+  "maxSteps": 4,
+  "paths": 1,
+  "reservoirs": {
+    "hot_K": 500,
+    "cold_K": 300
+  },
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dU"
+  ],
+  "targets": [
+    {
+      "type": "closedCycle"
+    },
+    {
+      "type": "workOutput",
+      "min_J": 1000
+    },
+    {
+      "type": "efficiency",
+      "min": 0.395
+    }
+  ],
+  "metrics": [
+    "efficiency",
+    "netWorkOut"
+  ],
+  "hints": [
+    "Take heat in only while the gas is at the hot reservoir's temperature, and give it out only at the cold reservoir's temperature.",
+    "Change the temperature between the two without exchanging heat at all."
+  ],
+  "assumptions": [
+    "Ideal gas with constant heat capacity.",
+    "Reservoirs are so large that their temperatures never change."
+  ],
+  "debrief": [
+    "Your cycle is a Carnot cycle: two isotherms at the reservoir temperatures joined by two reversible adiabats. Its efficiency is 1 − 300/500 = 40%.",
+    "Over the closed cycle ΔU = 0, so the work delivered equals the heat taken in minus the heat given out.",
+    "Switch between air and helium: the volumes and pressures change, but the efficiency stays at 40%. Carnot's theorem says every reversible engine between the same two temperatures has the same efficiency."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "2-1",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 500,
+      "V_m3": 0.01
+    },
+    "steps": [
+      {
+        "process": "isothermal",
+        "V_ratio": 2
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 300
+      },
+      {
+        "process": "isothermal",
+        "V_ratio": 0.5
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 500
+      }
+    ]
+  }
+}

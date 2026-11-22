@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { LedgerColumn, Level } from "@thermo/levels";
+  import { isCycleLevel, routeName, type LedgerColumn, type Level } from "@thermo/levels";
   import type { StepResult, Totals } from "@thermo/physics";
   import type { LevelSession } from "../game/session.svelte";
-  import { PROCESS_LABEL, fmtJ, fmtK, fmtL, fmtS, fmtTime, pathName } from "../game/format";
+  import { PROCESS_LABEL, fmtJ, fmtK, fmtL, fmtS, fmtTime } from "../game/format";
 
   let { level, session }: { level: Level; session: LevelSession } = $props();
 
@@ -39,6 +39,9 @@
     }
   }
 
+  const bath = $derived(!!level.reservoirs && level.reservoirs.hot_K === level.reservoirs.cold_K);
+  const reservoirTag = (r: string) => (r === "hot" || r === "cold" ? (bath ? " · bath" : ` · ${r}`) : "");
+
   const visible = $derived(session.phase === "done" && session.result !== null);
   const bad = $derived(new Set((session.result?.violations ?? []).map((v) => `${v.path}:${v.step}`)));
 </script>
@@ -51,7 +54,7 @@
     {#each session.result!.paths as path (path.index)}
       <div class="scroll">
         <table>
-          <caption>{pathName(path.index, session.result!.paths.length)}{path.closed ? " · closed cycle" : ""}</caption>
+          <caption>{routeName(path.index, session.result!.paths.length, isCycleLevel(level))}{path.closed ? " · closed cycle" : ""}</caption>
           <thead>
             <tr>
               <th scope="col">Step</th>
@@ -65,7 +68,7 @@
             {#each path.steps as s (s.index)}
               <tr class:bad={bad.has(`${path.index}:${s.index}`)}>
                 <td class="num">{s.index + 1}</td>
-                <td>{PROCESS_LABEL[s.spec.process]}{s.reservoir === "hot" ? " · hot" : s.reservoir === "cold" ? " · cold" : ""}</td>
+                <td>{PROCESS_LABEL[s.spec.process]}{reservoirTag(s.reservoir)}</td>
                 <td class="num">{fmtK(s.end.T_K)}</td>
                 <td class="num">{fmtL(s.end.V_m3)}</td>
                 {#each level.ledgerColumns as c (c)}<td class="num">{cell(c, s)}</td>{/each}

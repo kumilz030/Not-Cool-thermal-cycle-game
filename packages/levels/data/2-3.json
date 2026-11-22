@@ -1,0 +1,85 @@
+{
+  "id": "2-3",
+  "chapter": 2,
+  "title": "Wasted Expansion",
+  "briefing": "1 mol of air at 300 K sits beside a large 300 K heat bath. Double its volume twice over: once reversibly at constant temperature, and once by letting it rush into an empty space (free expansion).",
+  "learningGoal": "Entropy is a state function, so ΔS_sys is the same for both routes. An irreversible process creates entropy: ΔS_univ > 0, and the work the reversible route could have done is lost.",
+  "allowedProcesses": [
+    "isothermal",
+    "freeExpansion"
+  ],
+  "fluids": [
+    "air"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 300,
+    "V_m3": 0.024943388
+  },
+  "maxSteps": 1,
+  "paths": 2,
+  "reservoirs": {
+    "hot_K": 300,
+    "cold_K": 300
+  },
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dU",
+    "dS_sys",
+    "dS_surr",
+    "dS_univ"
+  ],
+  "targets": [
+    {
+      "type": "reachState",
+      "T_K": 300,
+      "V_m3": 0.049886776,
+      "relTolerance": 0.005
+    },
+    {
+      "type": "entropyCreatedDiffers",
+      "minDelta_J_per_K": 1
+    }
+  ],
+  "metrics": [
+    "deltaQ"
+  ],
+  "hints": [
+    "A free expansion does no work and exchanges no heat, and an ideal gas keeps its temperature."
+  ],
+  "assumptions": [
+    "Ideal gas with constant heat capacity.",
+    "The free expansion is irreversible: the gas is not in equilibrium while it rushes into the vacuum, so the diagram only shows a dotted line between its start and end states."
+  ],
+  "debrief": [
+    "Both routes end in the same state, so both have ΔS_sys = nR ln 2 ≈ 5.76 J/K. Entropy is a state function.",
+    "On the reversible route the gas takes q = 1729 J from the bath and the bath loses 5.76 J/K, so ΔS_univ = 0.",
+    "In the free expansion nothing is exchanged with the bath, so ΔS_surr = 0 and ΔS_univ = +5.76 J/K. That entropy was created by the irreversible process.",
+    "The cost: T·ΔS_univ = 300 K × 5.76 J/K ≈ 1729 J, exactly the work the reversible route delivered and the free expansion threw away."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "2-3",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 300,
+      "V_m3": 0.024943388
+    },
+    "paths": [
+      [
+        {
+          "process": "isothermal",
+          "V_ratio": 2
+        }
+      ],
+      [
+        {
+          "process": "freeExpansion",
+          "V_ratio": 2
+        }
+      ]
+    ]
+  }
+}

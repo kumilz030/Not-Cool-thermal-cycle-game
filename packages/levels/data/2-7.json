@@ -1,0 +1,105 @@
+{
+  "id": "2-7",
+  "chapter": 2,
+  "title": "Graduation Design",
+  "briefing": "Design your own engine between an 800 K hot reservoir and a 300 K cold reservoir, with heat flowing at 10 W per kelvin of temperature difference on each side. Any process and either gas are allowed. Deliver at least 280 W with an efficiency of at least 35%, then push your personal best and export your design.",
+  "learningGoal": "Put everything together: closed cycles, the entropy ledger, the Carnot limit and the trade-off between efficiency and power.",
+  "allowedProcesses": [
+    "isobaric",
+    "isochoric",
+    "isothermal",
+    "adiabatic"
+  ],
+  "fluids": [
+    "air",
+    "helium"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 700,
+    "V_m3": 0.01,
+    "editable": {
+      "T_K": [
+        300,
+        800
+      ]
+    }
+  },
+  "maxSteps": 8,
+  "paths": 1,
+  "reservoirs": {
+    "hot_K": 800,
+    "cold_K": 300
+  },
+  "heatTransfer": {
+    "kappa_hot_W_per_K": 10,
+    "kappa_cold_W_per_K": 10
+  },
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dS_sys",
+    "dS_surr",
+    "dS_univ",
+    "time"
+  ],
+  "targets": [
+    {
+      "type": "closedCycle"
+    },
+    {
+      "type": "efficiency",
+      "min": 0.35
+    },
+    {
+      "type": "power",
+      "min_W": 280
+    }
+  ],
+  "metrics": [
+    "efficiency",
+    "power"
+  ],
+  "hints": [
+    "Level 2-5 used the same heat-flow model.",
+    "Heat exchanged while the gas temperature changes takes time and creates entropy. Which processes avoid that?"
+  ],
+  "assumptions": [
+    "Heat flows at a rate κ·(T_reservoir − T_gas) with κ = 10 W/K on both sides.",
+    "Adiabatic steps take no time.",
+    "This rate model is a teaching simplification and is pending physics review."
+  ],
+  "debrief": [
+    "In this model the power peaks at an efficiency of 1 − √(300/800) ≈ 38.8%, about 300 W, with the hot isotherm near 645 K and the cold one near 395 K.",
+    "Every heat transfer across a temperature gap shows up as ΔS_univ > 0 in the ledger. That is the price of running at a finite rate.",
+    "Export your design and run the Python script: it reproduces every number in your ledger, so you can explore further outside the game."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "2-7",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 644.9,
+      "V_m3": 0.01
+    },
+    "steps": [
+      {
+        "process": "isothermal",
+        "V_ratio": 2
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 394.9
+      },
+      {
+        "process": "isothermal",
+        "V_ratio": 0.5
+      },
+      {
+        "process": "adiabatic",
+        "T_end_K": 644.9
+      }
+    ]
+  }
+}

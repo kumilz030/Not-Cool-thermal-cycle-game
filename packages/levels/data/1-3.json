@@ -1,0 +1,63 @@
+{
+  "id": "1-3",
+  "chapter": 1,
+  "title": "Hold the Temperature",
+  "briefing": "1 mol of air at 300 K and 100 kPa sits in a cylinder in contact with a large 300 K bath. Expand it at constant temperature until the gas has done 1500 J of work.",
+  "learningGoal": "In a reversible isothermal expansion of an ideal gas w = −nRT ln(V₂/V₁), and since ΔU = 0 all the absorbed heat becomes work: q = −w.",
+  "allowedProcesses": [
+    "isothermal"
+  ],
+  "fluids": [
+    "air"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 300,
+    "V_m3": 0.024943388
+  },
+  "maxSteps": 1,
+  "paths": 1,
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dU"
+  ],
+  "targets": [
+    {
+      "type": "workOutput",
+      "min_J": 1485,
+      "max_J": 1515
+    }
+  ],
+  "metrics": [
+    "netWorkOut"
+  ],
+  "hints": [
+    "The work depends on the logarithm of the volume ratio, not on the volume change itself."
+  ],
+  "assumptions": [
+    "Ideal gas with constant heat capacity.",
+    "All steps are reversible."
+  ],
+  "debrief": [
+    "w = −nRT ln(V₂/V₁), so a work output of 1500 J at 300 K needs ln(V₂/V₁) = 1500 J ÷ (R × 300 K) ≈ 0.601, a volume ratio of about 1.8246.",
+    "The temperature does not change, so ΔU = 0 and q = −w: every joule of heat taken from the bath leaves as work.",
+    "Compare level 1-1: at constant pressure the gas absorbed 3.5 times as much heat as the work it did. Here the ratio is exactly 1."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "1-3",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 300,
+      "V_m3": 0.024943388
+    },
+    "steps": [
+      {
+        "process": "isothermal",
+        "V_ratio": 1.8246
+      }
+    ]
+  }
+}

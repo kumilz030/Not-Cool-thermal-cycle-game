@@ -1,0 +1,77 @@
+{
+  "id": "1-2",
+  "chapter": 1,
+  "title": "The Price of Heating",
+  "briefing": "Warm 1 mol of air from 300 K to 400 K twice: once at constant volume and once at constant pressure. Each route has a single step.",
+  "learningGoal": "Heating at constant pressure costs more heat than at constant volume, because the gas also does work: Cp,m − Cv,m = R.",
+  "allowedProcesses": [
+    "isochoric",
+    "isobaric"
+  ],
+  "fluids": [
+    "air"
+  ],
+  "amount_mol": 1,
+  "start": {
+    "T_K": 300,
+    "V_m3": 0.024943388
+  },
+  "maxSteps": 1,
+  "paths": 2,
+  "ledgerColumns": [
+    "q",
+    "w",
+    "dU"
+  ],
+  "targets": [
+    {
+      "type": "reachTemperature",
+      "T_K": 400,
+      "relTolerance": 0.002
+    },
+    {
+      "type": "pathsDiffer",
+      "minDeltaQ_J": 100
+    }
+  ],
+  "metrics": [
+    "deltaQ"
+  ],
+  "hints": [
+    "At constant pressure, an ideal gas's volume grows in proportion to its temperature."
+  ],
+  "assumptions": [
+    "Ideal gas with constant heat capacity.",
+    "All steps are reversible."
+  ],
+  "debrief": [
+    "Both routes raise the temperature by 100 K, so both give the same ΔU = n·Cv,m·ΔT ≈ 2079 J.",
+    "At constant volume no work is done, so all the heat becomes internal energy: q = n·Cv,m·ΔT.",
+    "At constant pressure the gas also pushes the piston out, doing −w = nRΔT ≈ 831 J of work. The heat needed is q = n·Cp,m·ΔT ≈ 2910 J, larger by exactly that work: Cp,m − Cv,m = R.",
+    "The ratio of the two heats is γ = Cp,m/Cv,m = 1.4 for air."
+  ],
+  "referenceSolution": {
+    "schemaVersion": 1,
+    "level": "1-2",
+    "fluid": "air",
+    "amount_mol": 1,
+    "start": {
+      "T_K": 300,
+      "V_m3": 0.024943388
+    },
+    "paths": [
+      [
+        {
+          "process": "isochoric",
+          "T_end_K": 400
+        }
+      ],
+      [
+        {
+          "process": "isobaric",
+          "V_ratio": 1.3333
+        }
+      ]
+    ]
+  }
+}

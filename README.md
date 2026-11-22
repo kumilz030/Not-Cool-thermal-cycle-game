@@ -4,8 +4,9 @@ A free, open-source browser game for second-year physical chemistry and chemical
 thermodynamics. Players design paths and cycles from ideal-gas processes, run them, and check
 the energy and entropy ledgers. Finished designs export to a Python script that reproduces the numbers.
 
-**Status:** prototype M1 (vertical slice) — levels 1-1, 1-5, 2-2 and 2-5 are playable and export
-Python scripts. The leaderboard (M2) and CoolProp levels (M3) are not built yet.
+**Status:** all twelve levels of chapters 1 and 2 are playable and export Python scripts.
+Level 2-7 keeps a personal best in the browser; the global leaderboard (M2) and the CoolProp
+levels of chapters 3–4 (M3) are not built yet.
 
 ## Run it
 
@@ -33,7 +34,10 @@ Dependencies only point down: `web` → `levels`/`export` → `physics`.
 - IUPAC signs: q is heat absorbed by the gas, w is work done **on** the gas, ΔU = q + w.
 - SI units inside the code; the interface shows litres and kilopascals.
 - Ideal gases with constant heat capacity: air (Cv,m = 5R/2) and helium (Cv,m = 3R/2).
-- Level 2-5 uses an endoreversible finite-rate heat-transfer model that is still pending physics review.
+- Free expansion is the only irreversible process (q = w = 0, ΔS_sys = nR ln r).
+- Heat is taken from the coldest reservoir at least as hot as the gas and released to the hottest
+  reservoir at least as cold, so heat pumps (level 2-6) work.
+- Levels 2-5 and 2-7 use an endoreversible finite-rate heat-transfer model that is still pending physics review.
 - `PHYSICS_MODEL_VERSION` in `packages/physics/src/constants.ts` must increase whenever a calculated value changes.
 
 ## Notes

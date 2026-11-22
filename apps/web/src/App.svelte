@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Design } from "@thermo/physics";
+  import type { Design, Metrics } from "@thermo/physics";
   import { LEVELS, getLevel } from "@thermo/levels";
   import LevelSelect from "./lib/components/LevelSelect.svelte";
   import LevelPlay from "./lib/components/LevelPlay.svelte";
@@ -14,16 +14,23 @@
     return i >= 0 && i < LEVELS.length - 1 ? LEVELS[i + 1]!.id : null;
   });
 
-  function onDesignChange(id: string, design: Design, passed: boolean) {
+  function onDesignChange(id: string, design: Design, passed: boolean, m?: Metrics) {
     progress.designs[id] = design;
     if (passed && !progress.completed.includes(id)) progress.completed.push(id);
+    if (passed && m) {
+      const b = (progress.best[id] ??= {});
+      const better = (old: number | undefined, x: number | null) => (x !== null && (old === undefined || x > old) ? x : old);
+      b.efficiency = better(b.efficiency, m.efficiency);
+      b.power_W = better(b.power_W, m.power_W);
+      b.performanceFactor = better(b.performanceFactor, m.performanceFactor);
+    }
     saveProgress($state.snapshot(progress));
   }
 </script>
 
 <header class="top">
   <button class="brand" onclick={() => (current = null)} aria-label="Back to level list">Thermo Cycle</button>
-  <span class="tag">Prototype M1 · 4 of 12 levels</span>
+  <span class="tag">Prototype · chapters 1–2 · 12 levels</span>
   {#if level}
     <span class="crumb">Level {level.id} · {level.title}</span>
   {/if}
@@ -36,7 +43,8 @@
         {level}
         saved={progress.designs[level.id]}
         completed={progress.completed.includes(level.id)}
-        onchange={(d, passed) => onDesignChange(level.id, d, passed)}
+        best={progress.best[level.id]}
+        onchange={(d, passed, m) => onDesignChange(level.id, d, passed, m)}
         onexit={() => (current = null)}
         onnext={nextId ? () => (current = nextId) : undefined}
       />

@@ -1,7 +1,9 @@
 import type { FluidId } from "./types";
 
 /** Increase whenever any calculated value changes (see project overview 9.7). */
-export const PHYSICS_MODEL_VERSION = 1;
+// 2: heat comes from the coldest reservoir that is hot enough (and goes to the hottest that is cold
+//    enough), which matters for heat pumps; adds free expansion and heat-pump metrics.
+export const PHYSICS_MODEL_VERSION = 2;
 
 /** Molar gas constant, J K⁻¹ mol⁻¹ (CODATA exact value). */
 export const R = 8.314462618;
@@ -28,6 +30,8 @@ export const LIMITS = {
   maxPaths: 4,
   maxStepsPerPath: 12,
   V_ratio: [0.01, 100] as const,
+  /** A free expansion can only expand. */
+  freeExpansionRatio: [1, 100] as const,
   T_K: [10, 5000] as const,
   V_m3: [1e-6, 10] as const,
   amount_mol: [1e-3, 100] as const,

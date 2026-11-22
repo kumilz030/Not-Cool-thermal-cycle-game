@@ -136,6 +136,67 @@ describe("finite-rate heat transfer (level 2-5 model)", () => {
   });
 });
 
+describe("free expansion (irreversible)", () => {
+  const res = simulate(
+    { schemaVersion: 1, level: "t", fluid: "air", amount_mol: 1, start: { T_K: 300, V_m3: 0.02 }, steps: [{ process: "freeExpansion", V_ratio: 2 }] },
+    { reservoirs: { hot_K: 300, cold_K: 300 } },
+  );
+  const s = res.paths[0]!.steps[0]!;
+
+  it("does no work, takes no heat and keeps the temperature of an ideal gas", () => {
+    expect([s.q_J, s.w_J, s.dU_J]).toEqual([0, 0, 0]);
+    expect(s.end.T_K).toBe(300);
+    expect(s.irreversible).toBe(true);
+  });
+
+  it("creates entropy nR ln r, the same ΔS_sys as the reversible isotherm", () => {
+    expect(s.dS_sys_J_per_K).toBeCloseTo(R * Math.log(2), 9);
+    expect(s.dS_surr_J_per_K).toBe(0);
+    expect(s.dS_univ_J_per_K).toBeCloseTo(R * Math.log(2), 9);
+    expect(res.violations).toEqual([]);
+  });
+
+  it("cannot compress", () => {
+    const bad: Design = { schemaVersion: 1, level: "t", fluid: "air", amount_mol: 1, start: { T_K: 300, V_m3: 0.02 }, steps: [{ process: "freeExpansion", V_ratio: 0.5 }] };
+    expect(validateDesign(bad).map((e) => e.field)).toEqual(["V_ratio"]);
+  });
+});
+
+describe("heat pump (reversed Carnot cycle)", () => {
+  const Th = 300;
+  const Tc = 270;
+  const pump: Design = {
+    schemaVersion: 1, level: "t", fluid: "air", amount_mol: 1, start: { T_K: Tc, V_m3: 0.02 },
+    steps: [
+      { process: "isothermal", V_ratio: 2 },
+      { process: "adiabatic", T_end_K: Th },
+      { process: "isothermal", V_ratio: 0.5 },
+      { process: "adiabatic", T_end_K: Tc },
+    ],
+  };
+  const path = simulate(pump, { reservoirs: { hot_K: Th, cold_K: Tc } }).paths[0]!;
+
+  it("takes heat from the cold reservoir and delivers it to the hot one", () => {
+    expect(path.steps[0]!.reservoir).toBe("cold");
+    expect(path.steps[2]!.reservoir).toBe("hot");
+    expect(path.metrics.heatFromCold_J).toBeCloseTo(R * Tc * Math.log(2), 6);
+    expect(path.metrics.heatToHot_J).toBeCloseTo(R * Th * Math.log(2), 6);
+    expect(path.totals.dS_univ_J_per_K).toBeCloseTo(0, 9);
+  });
+
+  it("reaches the maximum performance factor T_h/(T_h − T_c)", () => {
+    expect(path.metrics.netWorkOut_J).toBeLessThan(0); // work goes in
+    expect(path.metrics.efficiency).toBeNull();
+    expect(path.metrics.performanceFactor).toBeCloseTo(Th / (Th - Tc), 9);
+  });
+
+  it("leaves heat engines unchanged: heat in at the hot side, out at the cold side", () => {
+    const engine = simulate(carnot(600, 300, 2), { reservoirs }).paths[0]!;
+    expect(engine.steps.map((s) => s.reservoir)).toEqual(["hot", "none", "cold", "none"]);
+    expect(engine.metrics.performanceFactor).toBeNull();
+  });
+});
+
 describe("validation", () => {
   it("rejects out-of-range parameters", () => {
     const bad = { ...carnot(600, 300, 2), steps: [{ process: "isothermal" as const, V_ratio: 0 }] };

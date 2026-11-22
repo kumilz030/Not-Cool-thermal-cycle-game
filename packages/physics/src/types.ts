@@ -3,10 +3,11 @@
  * so ΔU = q + w. Expansion gives w < 0. All quantities are SI.
  */
 
-export type ProcessKind = "isobaric" | "isochoric" | "isothermal" | "adiabatic";
+/** freeExpansion is the one irreversible process: the gas expands into a vacuum (q = 0, w = 0). */
+export type ProcessKind = "isobaric" | "isochoric" | "isothermal" | "adiabatic" | "freeExpansion";
 export type FluidId = "air" | "helium";
 
-/** One process step. Isobaric and isothermal steps use V_ratio; isochoric and adiabatic use T_end_K. */
+/** One process step. Isobaric, isothermal and freeExpansion steps use V_ratio; isochoric and adiabatic use T_end_K. */
 export interface StepSpec {
   process: ProcessKind;
   V_ratio?: number;
@@ -84,6 +85,8 @@ export interface StepResult {
   dS_surr_J_per_K: number;
   dS_univ_J_per_K: number;
   reservoir: ReservoirUse;
+  /** True for an irreversible step: its intermediate states are not equilibrium states. */
+  irreversible: boolean;
   /** Time the step takes under finite-rate heat transfer; null when the level has no rate model. */
   duration_s: number | null;
   samples: Sample[];
@@ -107,6 +110,12 @@ export interface Metrics {
   heatOut_J: number;
   /** −w / q_h, only for a closed cycle that delivers work. */
   efficiency: number | null;
+  /** Heat released into the hot reservoir (positive). */
+  heatToHot_J: number;
+  /** Heat taken from the cold reservoir (positive). */
+  heatFromCold_J: number;
+  /** Heat pump: heat delivered to the hot reservoir ÷ work put in; only for a closed cycle driven by work. */
+  performanceFactor: number | null;
   /** Σ q / T_reservoir over heat-exchanging steps; zero for a reversible cycle. */
   clausiusSum_J_per_K: number | null;
   cycleTime_s: number | null;

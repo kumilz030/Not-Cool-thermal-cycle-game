@@ -24,6 +24,7 @@ function state(n: number, T_K: number, V_m3: number): State {
 
 interface StepPhysics {
   end: State;
+  irreversible?: boolean;
   q: number;
   w: number;
   dS: number;
@@ -79,6 +80,20 @@ function stepPhysics(n: number, fluid: Fluid, s: State, spec: StepSpec): StepPhy
           const V = V1 * Math.pow(r, f);
           return { T: T1, V, q: n * R * T1 * Math.log(V / V1) };
         },
+      };
+    }
+    case "freeExpansion": {
+      // Expansion into a vacuum: no work, no heat, so an ideal gas keeps its temperature.
+      // Entropy is a state function, so ΔS_sys equals that of the reversible isotherm.
+      const r = spec.V_ratio as number;
+      const V2 = r * V1;
+      return {
+        end: state(n, T1, V2),
+        irreversible: true,
+        w: 0,
+        q: 0,
+        dS: n * R * Math.log(r),
+        at: (f) => ({ T: T1, V: V1 + f * (V2 - V1), q: 0 }),
       };
     }
     case "adiabatic": {
@@ -155,24 +170,28 @@ function simulatePath(design: Design, env: Environment, steps: StepSpec[], p: nu
       reservoir = ph.q === 0 ? "none" : "ideal";
       dSsurr = -ph.dS;
     } else if (ph.q !== 0) {
-      const hot = ph.q > 0;
-      reservoir = hot ? "hot" : "cold";
-      const Tres = hot ? res.hot_K : res.cold_K;
+      // Heat flows in from the coldest reservoir that is at least as hot as the gas, and out to the
+      // hottest reservoir that is at least as cold. That is the least wasteful choice, and it lets a
+      // heat pump take heat from the cold side and deliver it to the hot side.
+      const absorbing = ph.q > 0;
+      if (absorbing) reservoir = Tmax <= res.cold_K + T_TOL_K ? "cold" : "hot";
+      else reservoir = Tmin >= res.hot_K - T_TOL_K ? "hot" : "cold";
+      const Tres = reservoir === "hot" ? res.hot_K : res.cold_K;
       dSsurr = -ph.q / Tres;
-      if (hot && Tmax > res.hot_K + T_TOL_K) {
+      if (absorbing && Tmax > res.hot_K + T_TOL_K) {
         violations.push({
           code: "heatDirection", path: p, step: i,
-          message: `The gas absorbs heat while hotter (up to ${Tmax.toFixed(1)} K) than the hot reservoir (${res.hot_K} K). Heat cannot flow from cold to hot by itself.`,
+          message: `The gas absorbs heat while hotter (up to ${Tmax.toFixed(1)} K) than the hottest reservoir (${res.hot_K} K). Heat cannot flow from cold to hot by itself.`,
         });
       }
-      if (!hot && Tmin < res.cold_K - T_TOL_K) {
+      if (!absorbing && Tmin < res.cold_K - T_TOL_K) {
         violations.push({
           code: "heatDirection", path: p, step: i,
-          message: `The gas releases heat while colder (down to ${Tmin.toFixed(1)} K) than the cold reservoir (${res.cold_K} K). Heat cannot flow from cold to hot by itself.`,
+          message: `The gas releases heat while colder (down to ${Tmin.toFixed(1)} K) than the coldest reservoir (${res.cold_K} K). Heat cannot flow from cold to hot by itself.`,
         });
       }
       if (env.heatTransfer) {
-        const kappa = hot ? env.heatTransfer.kappa_hot_W_per_K : env.heatTransfer.kappa_cold_W_per_K;
+        const kappa = reservoir === "hot" ? env.heatTransfer.kappa_hot_W_per_K : env.heatTransfer.kappa_cold_W_per_K;
         duration = stepDuration(ph, Tres, kappa);
       }
     }
@@ -187,7 +206,7 @@ function simulatePath(design: Design, env: Environment, steps: StepSpec[], p: nu
       index: i, spec, start: cur, end: ph.end,
       q_J: ph.q, w_J: ph.w, dU_J: dU, dH_J: dH,
       dS_sys_J_per_K: ph.dS, dS_surr_J_per_K: dSsurr, dS_univ_J_per_K: dSuniv,
-      reservoir, duration_s: duration, samples,
+      reservoir, irreversible: !!ph.irreversible, duration_s: duration, samples,
     });
     cur = ph.end;
   });
@@ -212,11 +231,17 @@ function metrics(steps: StepResult[], totals: Totals, closed: boolean, env: Envi
   const netWorkOut = -totals.w_J;
   let heatIn = 0;
   let heatOut = 0;
+  let heatToHot = 0;
+  let heatFromCold = 0;
   for (const s of steps) {
     if (s.q_J > 0) heatIn += s.q_J;
     else heatOut += s.q_J;
+    if (s.reservoir === "hot" && s.q_J < 0) heatToHot -= s.q_J;
+    if (s.reservoir === "cold" && s.q_J > 0) heatFromCold += s.q_J;
   }
   const efficiency = closed && heatIn > 0 && netWorkOut > 0 ? netWorkOut / heatIn : null;
+  const workIn = -netWorkOut;
+  const performanceFactor = closed && workIn > 0 && heatToHot > 0 ? heatToHot / workIn : null;
   let clausius: number | null = null;
   if (env.reservoirs) clausius = -totals.dS_surr_J_per_K;
   let cycleTime: number | null = null;
@@ -225,7 +250,7 @@ function metrics(steps: StepResult[], totals: Totals, closed: boolean, env: Envi
     cycleTime = steps.reduce((t, s) => t + (s.duration_s ?? 0), 0);
     power = closed && netWorkOut > 0 && Number.isFinite(cycleTime) && cycleTime > 0 ? netWorkOut / cycleTime : closed ? 0 : null;
   }
-  return { netWorkOut_J: netWorkOut, heatIn_J: heatIn, heatOut_J: heatOut, efficiency, clausiusSum_J_per_K: clausius, cycleTime_s: cycleTime, power_W: power };
+  return { netWorkOut_J: netWorkOut, heatIn_J: heatIn, heatOut_J: heatOut, efficiency, heatToHot_J: heatToHot, heatFromCold_J: heatFromCold, performanceFactor, clausiusSum_J_per_K: clausius, cycleTime_s: cycleTime, power_W: power };
 }
 
 export class InvalidDesignError extends Error {}

@@ -6,7 +6,7 @@ export interface PlaybackPoint {
   path: number;
 }
 
-/** Every drawn sample in play order: path A first, then path B, and so on. */
+/** Every drawn sample in play order: route 1 first, then route 2, and so on. */
 export function flatten(result: SimulationResult): PlaybackPoint[] {
   const out: PlaybackPoint[] = [];
   for (const path of result.paths) {
