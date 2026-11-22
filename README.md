@@ -1,5 +1,7 @@
 # Thermo Cycle
 
+**Play it:** https://kumilz030.github.io/Not-Cool-thermal-cycle-game/
+
 A free, open-source browser game for second-year physical chemistry and chemical-engineering
 thermodynamics. Players design paths and cycles from ideal-gas processes, run them, and check
 the energy and entropy ledgers. Finished designs export to a Python script that reproduces the numbers.
@@ -43,4 +45,8 @@ Dependencies only point down: `web` → `levels`/`export` → `physics`.
 ## Notes
 
 - `.npmrc` sets `legacy-peer-deps` because npm 10 crashes while resolving Vitest's optional peers.
-- The licence (MIT for code, CC BY 4.0 for content) is still to be confirmed, so no LICENSE file yet.
+- Pushing to `main` runs the checks and, if they pass, deploys `apps/web/dist` to GitHub Pages.
+
+## Licence
+
+Code: [MIT](LICENSE). Level content in `packages/levels/data/`: [CC BY 4.0](LICENSE-CONTENT.md).
