@@ -1,4 +1,4 @@
-# Thermo Cycle
+# Not Cool
 
 **Play it:** https://kumilz030.github.io/Not-Cool-thermal-cycle-game/
 

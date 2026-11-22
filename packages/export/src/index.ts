@@ -26,7 +26,7 @@ export function exportPython({ design, env, title }: ExportOptions): string {
     .join("\n");
 
   return `#!/usr/bin/env python3
-"""Thermodynamic cycle design exported from the Thermo Cycle game${title ? `: ${title}` : ""}.
+"""Thermodynamic cycle design exported from the game Not Cool${title ? `: ${title}` : ""}.
 
 Physics model version ${PHYSICS_MODEL_VERSION}. Sign convention (IUPAC): q is the heat absorbed
 by the gas and w is the work done ON the gas, so dU = q + w. All values are in SI units.

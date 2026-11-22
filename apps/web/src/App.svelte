@@ -28,8 +28,12 @@
   }
 </script>
 
+<svelte:head>
+  <title>{level ? `${level.id} ${level.title} · Not Cool` : "Not Cool"}</title>
+</svelte:head>
+
 <header class="top">
-  <button class="brand" onclick={() => (current = null)} aria-label="Back to level list">Thermo Cycle</button>
+  <button class="brand" onclick={() => (current = null)} aria-label="Back to level list">Not Cool</button>
   <span class="tag">Prototype · chapters 1–2 · 12 levels</span>
   {#if level}
     <span class="crumb">Level {level.id} · {level.title}</span>
