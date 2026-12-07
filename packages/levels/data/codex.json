@@ -1,0 +1,82 @@
+[
+  {
+    "id": "first-work",
+    "title": "First Work",
+    "category": "milestone",
+    "trigger": { "type": "levelPassed", "level": "1-1" },
+    "hint": "Get the gas to do its first work.",
+    "back": "The gas pushed the piston out, so it did work on its surroundings: in the IUPAC convention w < 0. Push a boulder up a hill, let it roll back, and the whole loop returns to where it started: ΔU = 0.",
+    "art": "first-work",
+    "alt": "A pictogram figure pushes a boulder up a hill under the line CONGRATS ON YOUR FIRST WORK!, with the labels w < 0 and ΔU = 0 and the title IT'S NEGATIVE."
+  },
+  {
+    "id": "same-start-same-end",
+    "title": "Same Start, Same End",
+    "category": "law",
+    "trigger": { "type": "levelPassed", "level": "1-5" },
+    "hint": "Reach one state by two different routes.",
+    "back": "Both routes ended with the same ΔU, but different q and w. Internal energy is a state function; heat and work depend on the path.",
+    "art": null,
+    "alt": "Illustration in progress."
+  },
+  {
+    "id": "balanced-books",
+    "title": "Balanced Books",
+    "category": "law",
+    "trigger": { "type": "levelPassed", "level": "2-2" },
+    "hint": "Run a cycle whose entropy books balance.",
+    "back": "In a reversible cycle q_h/T_h + q_c/T_c = 0: the entropy the gas takes from the hot reservoir it hands on to the cold one. That balance is what defines entropy, dS = đq_rev/T.",
+    "art": null,
+    "alt": "Illustration in progress."
+  },
+  {
+    "id": "chapter-1-complete",
+    "title": "Chapter 1 Complete",
+    "category": "milestone",
+    "trigger": { "type": "chapterComplete", "chapter": 1 },
+    "hint": "Finish every level of chapter 1.",
+    "back": "You can now read a P-V diagram as an energy ledger: work is an area, ΔU follows the temperature, and heat makes up the difference.",
+    "art": null,
+    "alt": "Illustration in progress."
+  },
+  {
+    "id": "its-entropy",
+    "title": "It's Entropy",
+    "category": "law",
+    "trigger": { "type": "entropyCreated" },
+    "hint": "Do something that cannot be undone, without breaking any law.",
+    "back": "One of your steps created entropy: ΔS_universe > 0, and nothing was broken. A free expansion or heat crossing a temperature gap cannot be reversed. Left alone, the universe only drifts towards higher entropy.",
+    "art": "its-entropy",
+    "alt": "A pictogram figure leans back at a cluttered desk under the line IT'S NOT A MESS, beside a chart of S rising over time, with the title IT'S ENTROPY."
+  },
+  {
+    "id": "freeze-time-travel",
+    "title": "Freeze Time Travel",
+    "category": "myth",
+    "trigger": { "type": "systemEntropyDrops" },
+    "hint": "Make the gas's entropy go down, legally.",
+    "back": "The gas's entropy fell (ΔS_sys < 0) while the universe's did not (ΔS_universe ≥ 0): the heat it gave away raised the entropy of the surroundings. A local drop in entropy does not turn back time.",
+    "art": "freeze-time-travel",
+    "alt": "A pictogram figure frozen in a block of ice under the line FREEZE YOURSELF SOLID, next to a clock with a backwards arrow and 0 K, with the title BACK IN TIME."
+  },
+  {
+    "id": "too-slow",
+    "title": "Too Slow",
+    "category": "hidden",
+    "trigger": { "type": "reversibleZeroPower" },
+    "hint": "Build the perfect engine, then wait.",
+    "back": "Your cycle reached the Carnot efficiency, but heat crossed a zero temperature difference, so every cycle takes forever and the power is zero. Reversible means infinitely slow.",
+    "art": null,
+    "alt": "Illustration in progress."
+  },
+  {
+    "id": "impossible-order",
+    "title": "Impossible Order",
+    "category": "myth",
+    "trigger": { "type": "beyondCarnot" },
+    "hint": "Ask an engine for more than Carnot allows.",
+    "back": "No engine between two reservoirs can beat 1 − T_c/T_h. Your design only got past it by letting heat flow from cold to hot by itself, which would make ΔS_universe < 0. The second law forbids it.",
+    "art": null,
+    "alt": "Illustration in progress."
+  }
+]

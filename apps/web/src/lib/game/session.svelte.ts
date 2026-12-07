@@ -9,6 +9,8 @@ export type Phase = "editing" | "running" | "done";
 export const RUN_DURATION_MS = 3000;
 
 export type ChangeHandler = (design: Design, passed: boolean, metrics?: Metrics) => void;
+/** Called after every finished run, so the codex can check its unlock conditions (spec 4.6). */
+export type RunHandler = (result: SimulationResult, evaluation: Evaluation) => void;
 
 /** One attempt at a level. Results appear only after a run: the game never previews a design. */
 export class LevelSession {
@@ -32,6 +34,7 @@ export class LevelSession {
     readonly level: Level,
     saved: Design | undefined,
     private readonly onChange: ChangeHandler,
+    private readonly onRun: RunHandler = () => {},
   ) {
     this.design = editableDesign(level, saved);
   }
@@ -80,6 +83,7 @@ export class LevelSession {
       this.phase = "done";
       this.runs += 1;
       this.onChange(design, evaluation.passed, evaluation.passed ? result.paths[0]?.metrics : undefined);
+      this.onRun(result, evaluation);
     };
     this.raf = requestAnimationFrame(tick);
   }

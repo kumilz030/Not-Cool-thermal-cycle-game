@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { Design, Metrics } from "@thermo/physics";
+  import type { Design, Metrics, SimulationResult } from "@thermo/physics";
+  import type { Evaluation } from "@thermo/levels";
   import type { Best } from "../game/storage";
   import type { Level } from "@thermo/levels";
   import { LevelSession } from "../game/session.svelte";
@@ -16,6 +17,7 @@
     completed,
     best,
     onchange,
+    onrun,
     onexit,
     onnext,
   }: {
@@ -24,13 +26,14 @@
     completed: boolean;
     best?: Best;
     onchange: (design: Design, passed: boolean, metrics?: Metrics) => void;
+    onrun?: (result: SimulationResult, evaluation: Evaluation) => void;
     onexit: () => void;
     onnext?: () => void;
   } = $props();
 
   // The session is created once per level; App remounts this component when the level changes.
   // svelte-ignore state_referenced_locally
-  const session = new LevelSession(level, saved, (d, passed, m) => onchange(d, passed, m));
+  const session = new LevelSession(level, saved, (d, passed, m) => onchange(d, passed, m), (r, e) => onrun?.(r, e));
 
   $effect(() => () => session.dispose());
 </script>

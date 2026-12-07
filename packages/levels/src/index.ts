@@ -13,6 +13,7 @@ import l26 from "../data/2-6.json";
 import l27 from "../data/2-7.json";
 
 export type { Level, LedgerColumn, MetricId, Quiz, Target } from "./types";
+export { CODEX, codexUnlocks, type CodexCard, type CodexCategory, type CodexRun, type CodexTrigger } from "./codex";
 export { checkDesignAgainstLevel, describeTarget, environmentOf, evaluate, isCycleLevel, routeName, type Evaluation, type TargetResult } from "./evaluate";
 
 /** Chapters 1 and 2: the twelve levels of spec 6.1, in play order. */

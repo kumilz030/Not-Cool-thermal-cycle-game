@@ -14,6 +14,11 @@ level and personal bests (levels 2-5, 2-6 and 2-7) are kept only in their own br
 are not shared with others and do not carry over to another browser or device. An anonymous
 global leaderboard is planned for milestone M2.
 
+**Codex:** an achievement codex collects illustrated cards. They unlock when you pass levels and
+also when a run makes an instructive mistake or does something rare. The first batch has eight
+cards, three of them illustrated so far. Like all progress, the codex stays in the browser; a
+progress code can back it up and restore it.
+
 ## How it was made
 
 The game was built with vibe coding (AI-assisted development), and its physics was checked by
