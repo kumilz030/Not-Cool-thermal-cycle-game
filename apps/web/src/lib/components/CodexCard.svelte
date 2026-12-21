@@ -23,10 +23,16 @@
       </div>
     {:else if art}
       <img class="art" src={art} alt={card.alt} width="1024" height="1024" loading="lazy" />
+    {:else if unlocked}
+      <!-- Collected, but its illustration is still being drawn: show the card's name, never the locked "?". -->
+      <div class="placeholder collected" role="img" aria-label={`${card.title}: collected, illustration in progress`}>
+        <span class="badge" aria-hidden="true">✓</span>
+        <span class="name">{card.title}</span>
+        <span class="soon">Collected · illustration in progress</span>
+      </div>
     {:else}
-      <div class="placeholder" role="img" aria-label={unlocked ? "Illustration in progress" : "Locked card"}>
+      <div class="placeholder" role="img" aria-label="Locked card">
         <span class="mark" aria-hidden="true">?</span>
-        {#if unlocked}<span class="soon">Illustration in progress</span>{/if}
       </div>
     {/if}
   </div>
@@ -78,6 +84,28 @@
   .soon {
     font-size: 13px;
     color: #5f5a50;
+  }
+  .collected {
+    border: 3px solid #141414;
+    border-radius: 12px;
+    margin: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #141414;
+    color: #f1e4cc;
+    font: 700 32px/56px system-ui, sans-serif;
+    text-align: center;
+  }
+  .name {
+    font: 700 22px/1.2 system-ui, sans-serif;
+    color: #141414;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
   .back {
     position: absolute;
