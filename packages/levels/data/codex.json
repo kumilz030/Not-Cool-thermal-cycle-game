@@ -36,8 +36,8 @@
     "trigger": { "type": "chapterComplete", "chapter": 1 },
     "hint": "Finish every level of chapter 1.",
     "back": "You can now read a P-V diagram as an energy ledger: work is an area, ΔU follows the temperature, and heat makes up the difference.",
-    "art": null,
-    "alt": "Illustration in progress."
+    "art": "chapter-1-complete",
+    "alt": "A pictogram figure with one hand on its hip makes a shushing gesture under the line THE FIRST LAW OF THERMODYNAMICS:. Its speech bubble holds ΔU = q + w behind a red prohibition sign, a signpost reads CH. 1 with a tick, and the title says DON'T TALK ABOUT IT."
   },
   {
     "id": "its-entropy",

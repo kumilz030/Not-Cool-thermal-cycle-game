@@ -24,7 +24,7 @@ describe("codex data (spec 4.6, first batch)", () => {
       "first-work", "same-start-same-end", "balanced-books", "chapter-1-complete",
       "its-entropy", "freeze-time-travel", "too-slow", "impossible-order",
     ]);
-    expect(CODEX.filter((c) => c.art).map((c) => c.art)).toEqual(["first-work", "its-entropy", "freeze-time-travel"]);
+    expect(CODEX.filter((c) => c.art).map((c) => c.art)).toEqual(["first-work", "chapter-1-complete", "its-entropy", "freeze-time-travel"]);
     for (const c of CODEX) {
       expect(c.hint.length).toBeGreaterThan(10);
       expect(c.back.length).toBeGreaterThan(40);

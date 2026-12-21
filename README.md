@@ -16,7 +16,7 @@ global leaderboard is planned for milestone M2.
 
 **Codex:** an achievement codex collects illustrated cards. They unlock when you pass levels and
 also when a run makes an instructive mistake or does something rare. The first batch has eight
-cards, three of them illustrated so far. Like all progress, the codex stays in the browser; a
+cards, four of them illustrated so far. Like all progress, the codex stays in the browser; a
 progress code can back it up and restore it.
 
 ## How it was made
