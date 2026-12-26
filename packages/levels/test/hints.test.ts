@@ -26,12 +26,14 @@ describe("tiered hints (spec 4.7)", () => {
     }
   });
 
-  it("1-3: the worked example's numbers come out of the physics model, and differ from the level", () => {
-    const at = (r: number) => simulate(design("x", 400, 0.01, [{ process: "isothermal", V_ratio: r }]), {}).paths[0]!.totals;
-    expect(at(3).w_J).toBeCloseTo(-3654, 0);
-    expect(-at(2.121).w_J).toBeCloseTo(2500, -1);
-    const ref = getLevel("1-3")!.referenceSolution.steps![0]!.V_ratio!;
-    expect(Math.abs(ref - 2.121)).toBeGreaterThan(0.1);
+  it("1-3: the worked example's numbers come out of the physics model, and it only works forwards", () => {
+    const t = simulate(design("x", 400, 0.01, [{ process: "isothermal", V_ratio: 3 }]), {}).paths[0]!.totals;
+    expect(t.w_J).toBeCloseTo(-3654, 0);
+    expect(t.q_J).toBeCloseTo(3654, 0);
+    // The example must not show solving for the ratio, which is the whole level.
+    const level = getLevel("1-3")!;
+    if (!hasTieredHints(level)) throw new Error("1-3");
+    expect(level.hints.example).not.toMatch(/exp\(/);
   });
 
   it("2-1: the worked example's Carnot numbers come out of the physics model", () => {
@@ -61,6 +63,11 @@ describe("tiered hints (spec 4.7)", () => {
     expect(p.steps[2]!.duration_s!).toBeCloseTo(3.46, 2);
     expect(p.metrics.efficiency!).toBeCloseTo(1 / 3, 6);
     expect(p.metrics.power_W!).toBeCloseTo(100, 1);
+    // The strategy tier says the volume ratio does not change the power.
+    const r3 = { ...cycle, steps: cycle.steps!.map((st) => (st.V_ratio === 2 ? { ...st, V_ratio: 3 } : st.V_ratio === 0.5 ? { ...st, V_ratio: 0.3333 } : st)) };
+    const p3 = simulate(r3, env).paths[0]!;
+    expect(p3.metrics.netWorkOut_J).toBeGreaterThan(p.metrics.netWorkOut_J * 1.5);
+    expect(p3.metrics.power_W!).toBeCloseTo(p.metrics.power_W!, 1);
   });
 });
 

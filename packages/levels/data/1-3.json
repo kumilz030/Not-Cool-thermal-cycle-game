@@ -33,10 +33,10 @@
     "netWorkOut"
   ],
   "hints": {
-    "concept": "This level is about a reversible isothermal expansion of an ideal gas. Review the first law, ΔU = q + w, and why ΔU = 0 whenever an ideal gas keeps its temperature.",
-    "formula": "w = −nRT ln(V₂/V₁). In an expansion V₂ > V₁, so w < 0: the gas does work. Because ΔU = 0, the heat absorbed is q = −w. The work the level asks for is −w.",
-    "strategy": "You already know n, T and the work you want. Instead of guessing volume ratios, solve the formula for V₂/V₁: divide −w by nRT, then take the exponential.",
-    "example": "Other numbers: 1 mol at 400 K expanded to 3 times its volume gives w = −(1)(8.314)(400) ln 3 ≈ −3654 J. The other way round, getting −w = 2500 J at 400 K needs V₂/V₁ = exp(2500 / (8.314 × 400)) ≈ 2.121."
+    "concept": "This level is about a reversible isothermal expansion of an ideal gas. Review the first law, ΔU = q + w. Then ask why ΔU = 0 when an ideal gas keeps its temperature.",
+    "formula": "w = −nRT ln(V₂/V₁). In an expansion V₂ > V₁, so w < 0: the gas does work. Since ΔU = 0, the heat absorbed is q = −w. The level asks for −w.",
+    "strategy": "You already know n, T and the work you want. So do not guess the volume ratio. Solve the formula for V₂/V₁ instead.",
+    "example": "Other numbers: 1 mol at 400 K expands to 3 times its volume. Then w = −(1)(8.314)(400) ln 3 ≈ −3654 J, so the gas does about 3654 J of work and absorbs the same amount of heat."
   },
   "prerequisites": [
     {

@@ -48,10 +48,10 @@
     "netWorkOut"
   ],
   "hints": {
-    "concept": "This level is about the Carnot cycle and the Carnot limit 1 − T_c/T_h. Review why heat that crosses a temperature difference lowers the efficiency, and why ΔU = 0 over a closed cycle.",
-    "formula": "Efficiency η = −w/q_h, and no engine between two reservoirs can beat 1 − T_c/T_h. Over a closed cycle ΔU = 0, so −w = q_h + q_c with q_c < 0. On an isotherm q = nRT ln(V₂/V₁); on a reversible adiabat q = 0 and T·V^(γ−1) stays constant.",
-    "strategy": "Work out the Carnot limit for these two reservoirs and compare it with 39.5%: there is almost no room to spare. So heat may only be exchanged while the gas is at a reservoir's temperature, and the temperature must change between them without any heat. Which processes do that? Then check that the cycle returns to its start.",
-    "example": "Other numbers: between 800 K and 400 K the limit is 1 − 400/800 = 50%. If 1 mol absorbs heat on an 800 K isotherm that grows the volume 1.5 times, q_h = 8.314 × 800 × ln 1.5 ≈ 2697 J, so a reversible cycle would deliver −w = 0.50 × 2697 ≈ 1348 J."
+    "concept": "This level is about the Carnot cycle and the Carnot limit 1 − T_c/T_h. Review why heat that crosses a temperature difference lowers the efficiency. Also review why ΔU = 0 over a closed cycle.",
+    "formula": "Efficiency η = −w/q_h. No engine between two reservoirs can beat 1 − T_c/T_h. Over a closed cycle ΔU = 0, so −w = q_h + q_c, with q_c < 0. On an isotherm q = nRT ln(V₂/V₁). On a reversible adiabat q = 0, and T·V^(γ−1) stays constant.",
+    "strategy": "Work out the Carnot limit for these two reservoirs and compare it with 39.5%. There is almost no room to spare. Then check that your cycle returns to its start.",
+    "example": "Other numbers: between 800 K and 400 K the limit is 1 − 400/800 = 50%. Say 1 mol absorbs heat on an 800 K isotherm that grows the volume 1.5 times. Then q_h = 8.314 × 800 × ln 1.5 ≈ 2697 J. A reversible cycle would deliver −w = 0.50 × 2697 ≈ 1348 J."
   },
   "prerequisites": [
     {

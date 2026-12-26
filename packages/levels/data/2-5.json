@@ -59,10 +59,10 @@
     "power"
   ],
   "hints": {
-    "concept": "This level is about finite-rate heat transfer and the trade-off between efficiency and power. Review the Carnot cycle from level 2-1, and why a reversible engine must run infinitely slowly.",
-    "formula": "Inside the gas the cycle is still a Carnot cycle, so η = 1 − T₂/T₁, where T₁ and T₂ are your hot and cold isotherm temperatures. Heat flows at κ·ΔT, so the hot isotherm takes q_h / (κ(600 K − T₁)) and the cold one takes |q_c| / (κ(T₂ − 300 K)). The adiabats take no time. Power = −w ÷ total time.",
-    "strategy": "Isotherms at the reservoir temperatures give the highest efficiency but zero power; moving them away from the reservoirs speeds up the heat flow but lowers η. First choose T₁ and T₂ so that 1 − T₂/T₁ is a little above 30%, then work out the power. The volume ratio scales the work and the time together, so it hardly changes the power.",
-    "example": "Other numbers: reservoirs at 500 K and 250 K, κ = 10 W/K, isotherms at 450 K and 300 K, 1 mol, volume ratio 2. Then η = 1 − 300/450 = 33.3%. q_h = 8.314 × 450 × ln 2 ≈ 2593 J takes 2593 / (10 × 50) ≈ 5.19 s; |q_c| = 8.314 × 300 × ln 2 ≈ 1729 J takes 1729 / (10 × 50) ≈ 3.46 s. So −w ≈ 864 J and the power is 864 / 8.65 ≈ 100 W."
+    "concept": "This level is about finite-rate heat transfer: the trade-off between efficiency and power. Review the Carnot cycle from level 2-1. Then ask why a reversible engine must run infinitely slowly.",
+    "formula": "Your start temperature is T₁, the temperature of the hot isotherm; T₂ is the cold isotherm. Inside the gas the cycle is still a Carnot cycle, so η = 1 − T₂/T₁. Heat flows at κ·ΔT. The hot isotherm takes q_h / (κ(600 K − T₁)), the cold one |q_c| / (κ(T₂ − 300 K)), and the adiabats take no time. Power = −w ÷ total time.",
+    "strategy": "Isotherms at the reservoir temperatures give the highest efficiency but zero power. Moving them away from the reservoirs speeds up the heat flow but lowers η. First choose T₁ and T₂ so that 1 − T₂/T₁ is a little above 30%, then work out the power. The volume ratio scales the work and the time by the same factor, so it does not change the power.",
+    "example": "Other numbers: reservoirs at 500 K and 250 K, κ = 10 W/K, isotherms at 450 K and 300 K, 1 mol, volume ratio 2. Then η = 1 − 300/450 = 33.3%. q_h = 8.314 × 450 × ln 2 ≈ 2593 J, which takes 2593 / (10 × 50) ≈ 5.19 s. |q_c| = 8.314 × 300 × ln 2 ≈ 1729 J, which takes 1729 / (10 × 50) ≈ 3.46 s. So −w ≈ 864 J, and the power is 864 / 8.65 ≈ 100 W."
   },
   "prerequisites": [
     {
