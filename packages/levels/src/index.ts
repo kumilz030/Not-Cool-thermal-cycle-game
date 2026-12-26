@@ -12,7 +12,8 @@ import l25 from "../data/2-5.json";
 import l26 from "../data/2-6.json";
 import l27 from "../data/2-7.json";
 
-export type { Level, LedgerColumn, MetricId, Quiz, Target } from "./types";
+export type { HintTiers, Level, LedgerColumn, MetricId, Prerequisite, Quiz, Target } from "./types";
+export { diagnose, hasTieredHints } from "./diagnose";
 export { CODEX, codexUnlocks, type CodexCard, type CodexCategory, type CodexRun, type CodexTrigger } from "./codex";
 export { checkDesignAgainstLevel, describeTarget, environmentOf, evaluate, isCycleLevel, routeName, type Evaluation, type TargetResult } from "./evaluate";
 

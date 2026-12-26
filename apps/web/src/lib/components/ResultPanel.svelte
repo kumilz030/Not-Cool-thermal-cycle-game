@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Design } from "@thermo/physics";
-  import { environmentOf, isCycleLevel, routeName, type Level } from "@thermo/levels";
+  import { diagnose, environmentOf, isCycleLevel, routeName, type Level } from "@thermo/levels";
   import { exportPython } from "@thermo/export";
   import type { LevelSession } from "../game/session.svelte";
   import { cleanDesign } from "../game/design";
@@ -16,6 +16,8 @@
   const won = $derived(!!ev && (ev.passed || session.quizCorrect));
   const pump = $derived(level.targets.some((t) => t.type === "performanceFactor"));
   const bath = $derived(!!level.reservoirs && level.reservoirs.hot_K === level.reservoirs.cold_K);
+  /** Spec 4.7: what to check after a run that did not pass (pilot levels only). */
+  const notes = $derived(ev && result && !session.quizCorrect ? diagnose(level, result, ev) : []);
   const showEntropy = $derived(level.ledgerColumns.includes("dS_univ"));
   const hasBest = $derived(!!best && (best.efficiency !== undefined || best.power_W !== undefined || best.performanceFactor !== undefined) && (level.metrics.includes("power") || level.metrics.includes("performanceFactor")));
   let picked: number | null = $state(null);
@@ -69,6 +71,13 @@
         {/each}
       </tbody>
     </table>
+
+    {#if notes.length > 0}
+      <div class="diagnosis">
+        <h3>What to check</h3>
+        <ul>{#each notes as n (n)}<li>{n}</li>{/each}</ul>
+      </div>
+    {/if}
 
     {#if result.paths.length > 1}
       <table class="compare num">
@@ -166,6 +175,26 @@
     border-radius: var(--radius);
     padding: 8px 10px 8px 26px;
     margin: 0 0 10px;
+  }
+  .diagnosis {
+    background: var(--bg);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    margin: 4px 0 10px;
+    max-width: 900px;
+  }
+  .diagnosis h3 {
+    font-size: 14.5px;
+    margin: 2px 0 4px;
+  }
+  .diagnosis ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+  .diagnosis li {
+    margin: 2px 0 4px;
   }
   .targets {
     border-collapse: collapse;

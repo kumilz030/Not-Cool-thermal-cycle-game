@@ -32,8 +32,25 @@
   "metrics": [
     "netWorkOut"
   ],
-  "hints": [
-    "The work depends on the logarithm of the volume ratio, not on the volume change itself."
+  "hints": {
+    "concept": "This level is about a reversible isothermal expansion of an ideal gas. Review the first law, ΔU = q + w, and why ΔU = 0 whenever an ideal gas keeps its temperature.",
+    "formula": "w = −nRT ln(V₂/V₁). In an expansion V₂ > V₁, so w < 0: the gas does work. Because ΔU = 0, the heat absorbed is q = −w. The work the level asks for is −w.",
+    "strategy": "You already know n, T and the work you want. Instead of guessing volume ratios, solve the formula for V₂/V₁: divide −w by nRT, then take the exponential.",
+    "example": "Other numbers: 1 mol at 400 K expanded to 3 times its volume gives w = −(1)(8.314)(400) ln 3 ≈ −3654 J. The other way round, getting −w = 2500 J at 400 K needs V₂/V₁ = exp(2500 / (8.314 × 400)) ≈ 2.121."
+  },
+  "prerequisites": [
+    {
+      "term": "Isothermal",
+      "text": "At constant temperature. The gas stays in contact with a large bath, which supplies whatever heat keeps T fixed."
+    },
+    {
+      "term": "Sign of w",
+      "text": "In this game w is the work done on the gas (IUPAC). When the gas pushes the piston out it does work, so w is negative."
+    },
+    {
+      "term": "ln and exp",
+      "text": "The natural logarithm and the exponential undo each other: if ln x = a, then x = exp(a) = eᵃ."
+    }
   ],
   "assumptions": [
     "Ideal gas with constant heat capacity.",

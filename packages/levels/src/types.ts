@@ -28,6 +28,27 @@ export interface Quiz {
   explanation: string;
 }
 
+/**
+ * Spec 4.7: hints revealed one tier at a time. Each tier is one short paragraph.
+ * The example uses different numbers from the level and never adds up to its reference solution.
+ */
+export interface HintTiers {
+  /** What the level is about and which topic to review. */
+  concept: string;
+  /** The key formula, what each symbol means, and its sign. */
+  formula: string;
+  /** Which processes, in what order; no numbers. */
+  strategy: string;
+  /** A worked step with other numbers. */
+  example: string;
+}
+
+/** A concept the level assumes, with a one-paragraph refresher. */
+export interface Prerequisite {
+  term: string;
+  text: string;
+}
+
 export interface Level {
   id: string;
   chapter: 1 | 2;
@@ -52,7 +73,10 @@ export interface Level {
   targets: Target[];
   /** Leaderboard metrics, used from M2 on. */
   metrics: MetricId[];
-  hints: string[];
+  /** A plain list (older levels) or tiered hints (spec 4.7). */
+  hints: string[] | HintTiers;
+  /** Spec 4.7: one to three concepts to review before playing. */
+  prerequisites?: Prerequisite[];
   assumptions: string[];
   debrief: string[];
   quiz?: Quiz;

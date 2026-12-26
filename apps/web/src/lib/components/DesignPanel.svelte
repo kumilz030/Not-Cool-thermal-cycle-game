@@ -1,4 +1,5 @@
 <script lang="ts">
+  import HintPanel from "./HintPanel.svelte";
   import { FLUIDS, LIMITS, R, validateDesign, type FluidId, type ProcessKind } from "@thermo/physics";
   import { isCycleLevel, routeName, type Level } from "@thermo/levels";
   import type { LevelSession } from "../game/session.svelte";
@@ -137,10 +138,7 @@
   </button>
   <p class="muted small">No previews: the results appear after the run. Runs are unlimited.</p>
 
-  <details>
-    <summary>Hints</summary>
-    <ul>{#each level.hints as h (h)}<li>{h}</li>{/each}</ul>
-  </details>
+  {#key level.id}<HintPanel {level} />{/key}
   <details>
     <summary>Model assumptions</summary>
     <ul>{#each level.assumptions as a (a)}<li>{a}</li>{/each}</ul>

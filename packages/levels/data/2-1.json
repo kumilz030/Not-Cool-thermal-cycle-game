@@ -47,9 +47,25 @@
     "efficiency",
     "netWorkOut"
   ],
-  "hints": [
-    "Take heat in only while the gas is at the hot reservoir's temperature, and give it out only at the cold reservoir's temperature.",
-    "Change the temperature between the two without exchanging heat at all."
+  "hints": {
+    "concept": "This level is about the Carnot cycle and the Carnot limit 1 − T_c/T_h. Review why heat that crosses a temperature difference lowers the efficiency, and why ΔU = 0 over a closed cycle.",
+    "formula": "Efficiency η = −w/q_h, and no engine between two reservoirs can beat 1 − T_c/T_h. Over a closed cycle ΔU = 0, so −w = q_h + q_c with q_c < 0. On an isotherm q = nRT ln(V₂/V₁); on a reversible adiabat q = 0 and T·V^(γ−1) stays constant.",
+    "strategy": "Work out the Carnot limit for these two reservoirs and compare it with 39.5%: there is almost no room to spare. So heat may only be exchanged while the gas is at a reservoir's temperature, and the temperature must change between them without any heat. Which processes do that? Then check that the cycle returns to its start.",
+    "example": "Other numbers: between 800 K and 400 K the limit is 1 − 400/800 = 50%. If 1 mol absorbs heat on an 800 K isotherm that grows the volume 1.5 times, q_h = 8.314 × 800 × ln 1.5 ≈ 2697 J, so a reversible cycle would deliver −w = 0.50 × 2697 ≈ 1348 J."
+  },
+  "prerequisites": [
+    {
+      "term": "Reservoir",
+      "text": "A body so large that taking heat from it or giving heat to it does not change its temperature."
+    },
+    {
+      "term": "Efficiency",
+      "text": "Work delivered divided by the heat taken from the hot reservoir. The heat released to the cold reservoir is not counted as a cost, but it is lost for work."
+    },
+    {
+      "term": "Closed cycle",
+      "text": "A cycle that ends at its starting state, so every state function (T, V, P, U, S) returns to its starting value."
+    }
   ],
   "assumptions": [
     "Ideal gas with constant heat capacity.",
